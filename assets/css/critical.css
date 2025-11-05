@@ -1,0 +1,41 @@
+/* ===== Bird Dog Critical (header + hero shell) ===== */
+:root{
+  --bd-hdr-h: 84px;               /* tweak if your header is taller */
+  --bd-bg: #0b1020; --bd-fg: #fff; --bd-accent: #10c060;
+}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;color:#111;background:#fff}
+
+/* Header shell */
+.site-header{position:fixed;top:0;left:0;right:0;height:var(--bd-hdr-h);z-index:9999}
+body{padding-top:var(--bd-hdr-h)}             /* prevents overlap */
+body.admin-bar .site-header{top:32px}
+@media (max-width:782px){body.admin-bar .site-header{top:46px}}
+.hdr-grid{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;padding:0 16px}
+.hdr-logo img{display:block;height:48px;width:auto}
+
+/* Simple buttons so hero CTAs aren’t invisible pre-CSS */
+a.bd-btn, .btn, .btn--accent, .btn.btn--accent{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:.65rem 1rem;border-radius:10px;text-decoration:none;
+  border:1px solid rgba(255,255,255,.2)
+}
+a.bd-btn--accent, .btn--accent{background:var(--bd-accent);color:#041014;border-color:transparent}
+a.bd-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+
+/* Hero shell (no CLS) */
+.svc__hero{position:relative;min-height:clamp(320px,60vh,720px);overflow:hidden;background:#0e1328;color:#fff}
+.hero__media{position:relative;display:block;aspect-ratio:16/9;isolation:isolate}
+.hero__media img{display:block;width:100%;height:auto;object-fit:cover}
+.svc__hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(80% 80% at 50% 40%, rgba(0,0,0,0) 0, rgba(0,0,0,.25) 55%, rgba(0,0,0,.6) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.15) 0, rgba(0,0,0,0) 40%, rgba(0,0,0,.4) 100%);
+}
+.svc__hero-box{position:absolute;inset:auto 0 10%;z-index:2;padding:0 20px;max-width:min(1100px,92%);margin-inline:auto}
+.svc__title{margin:0 0 .25rem;font-size:clamp(28px,5vw,48px);line-height:1.05}
+.svc__kicker{margin:.25rem 0 1rem;opacity:.9}
+
+/* Anchor jump safety */
+[id]{scroll-margin-top:calc(var(--bd-hdr-h) + 8px)}

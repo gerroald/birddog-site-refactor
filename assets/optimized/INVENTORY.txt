@@ -1,0 +1,10 @@
+Path | Type | Bytes
+assets/optimized/trust/yelp_favicon.png | png | 3184
+assets/optimized/trust/Facebook_Logo_Primary.png | png | 54771
+assets/optimized/hero/(1536 x 864 px).png | png | 1414550
+assets/optimized/hero/2.png | png | 1271751
+assets/optimized/hero/home-hero.png | png | 1414550
+assets/optimized/hero/residential-hero.png | png | 1271751
+assets/optimized/hero/contact-hero.png | png | 1414550
+assets/optimized/trust/google-reviews.png | png | 16058
+assets/optimized/trust/yelp.png | png | 20800
