@@ -33,10 +33,10 @@
                 <picture>
                     <source media="(max-width: 768px)" srcset="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/logo-icon-white.png' ); ?>">
                     <img
-                        src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/logo-lockup-white.png' ); ?>"
+                        src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/bd-white-svg.svg' ); ?>"
                         alt="<?php bloginfo('name'); ?> - Bird Dog Delivery & Moving"
-                        width="240"
-                        height="48"/>
+                        width="180"
+                        height="36"/>
                 </picture>
             </a>
         </div>
@@ -57,14 +57,9 @@
 
         <div class="hdr-actions">
             <a class="btn btn--ghost" href="<?php echo esc_url(BUSINESS_PHONE_LINK); ?>">
-                <span class="hdr-actions__icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6.62 10.79a15.1 15.1 0 006.59 6.59l2.2-2.2a1 1 0 011.05-.24c1.12.37 2.33.57 3.54.57a1 1 0 011 1v3.5a1 1 0 01-1 1C10.2 21 3 13.8 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.21.2 2.42.57 3.54a1 1 0 01-.25 1.05l-2.2 2.2z" fill="currentColor"/>
-                    </svg>
-                </span>
-                <span><?php esc_html_e('Call', 'gp-child-swiftrooter'); ?></span>
+                <span>(405) 535-4554</span>
             </a>
-            <a class="btn btn--accent" href="#estimate"><?php esc_html_e('Get Free Estimate', 'gp-child-swiftrooter'); ?></a>
+            <a class="btn btn--accent" href="#estimate"><?php esc_html_e('Get My Free Estimate', 'gp-child-swiftrooter'); ?></a>
         </div>
     </div>
 </header>

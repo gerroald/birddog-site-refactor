@@ -45,57 +45,9 @@ get_header(); ?>
       </p>
 
       <!-- Quick Estimate Form -->
-<?php echo do_shortcode('[bd_hero_form]'); ?>
-
-      <script>
-      // Hero form AJAX submission with fallback
-      (function() {
-        const heroForm = document.querySelector('.hero-quick-form');
-        if (!heroForm) return;
-
-        heroForm.addEventListener('submit', function(e) {
-          e.preventDefault();
-          const formData = new FormData(this);
-
-          // Fire analytics event
-          if (typeof gtag !== 'undefined') {
-            gtag('event', 'hero_quote_submit', {
-              'event_category': 'quote',
-              'event_label': 'hero_form'
-            });
-          }
-
-          // Submit via AJAX
-          fetch(this.action, {
-            method: 'POST',
-            body: formData,
-            credentials: 'same-origin'
-          })
-          .then(response => response.json())
-          .then(data => {
-            if (data.success) {
-              // Success - redirect to confirmation or show message
-              window.location.href = '<?php echo esc_url(home_url('/contact/#estimate')); ?>?success=1';
-            } else {
-              // Plugin returned error - fallback to GET redirect with params
-              fallbackRedirect(formData);
-            }
-          })
-          .catch(error => {
-            // Network/server error - fallback to GET redirect
-            console.error('Form submission error:', error);
-            fallbackRedirect(formData);
-          });
-        });
-
-        function fallbackRedirect(formData) {
-          const size = encodeURIComponent(formData.get('home_size') || '');
-          const distance = encodeURIComponent(formData.get('distance_mi') || '');
-          const movers = encodeURIComponent(formData.get('movers') || '2');
-          window.location.href = '<?php echo esc_url(home_url('/contact/#estimate')); ?>?size=' + size + '&distance_mi=' + distance + '&movers=' + movers;
-        }
-      })();
-      </script>
+      <div class="hero-v2__form">
+        <?php echo do_shortcode('[wpforms id="123" title="false" description="false"]'); ?>
+      </div>
 
       <div class="hero-v2__trust">
         <div class="trust-stat">
@@ -129,6 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 </section>
+
+<?php get_template_part( 'template-parts/trust-bar' ); ?>
 
 <!-- Social Proof Bar -->
 <section class="proof-bar">
@@ -182,7 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/bird-dog-large-truck-capacity.jpg' ); ?>" alt="Bird Dog Moving large capacity truck - Commercial office moving" loading="lazy" width="1920" height="1440">
         </div>
         <div class="service-showcase__content">
-          <h3 class="service-showcase__title">Office & Commercial</h3>
+          <span class="service-overline">Commercial</span>
+          <h3 class="service-showcase__title">Office Moves</h3>
           <p class="service-showcase__description">Minimize downtime with our coordinated office moves. We handle everything from cubicles to conference rooms, working around your schedule.</p>
           <ul class="service-showcase__features">
             <li>After-hours and weekend moves</li>
@@ -205,7 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/moving-equipment-pads-dollies.jpg' ); ?>" alt="Specialty moving equipment" loading="lazy" width="1920" height="1920">
         </div>
         <div class="service-showcase__content">
-          <h3 class="service-showcase__title">Specialty &amp; Delivery</h3>
+          <span class="service-overline">Specialty Item Moves</span>
+          <h3 class="service-showcase__title">Junk Removal</h3>
           <p class="service-showcase__description">Pianos, antiques, restaurant equipment, single-item delivery—if it's heavy, valuable, or tricky, we've moved it before.</p>
           <ul class="service-showcase__features">
             <li>Piano &amp; large instrument moving</li>
@@ -343,46 +299,16 @@ document.addEventListener('DOMContentLoaded', () => {
 </section>
 
 <!-- Areas We Serve -->
-<section class="section section--light areas-v2">
+<section class="service-areas">
   <div class="l-container">
-    <header class="section__header section__header--centered">
-      <div class="section__eyebrow">Service Area</div>
-      <h2 class="section__title">Serving the Entire OKC Metro</h2>
-      <p class="section__lead">Professional moving services throughout Oklahoma City and surrounding areas</p>
-    </header>
-
-    <div class="area-grid-v2">
-      <article class="area-card-v2">
-        <h3 class="area-card-v2__title">Oklahoma City</h3>
-        <p class="area-card-v2__text">Full-service moving for all OKC neighborhoods. From Midtown to Nichols Hills, we know the routes and the parking rules.</p>
-        <a class="c-button c-button--area" href="<?php echo esc_url(home_url('/service-area/oklahoma-city/')); ?>">
-          Oklahoma City Moving Services →
-        </a>
-      </article>
-      
-      <article class="area-card-v2">
-        <h3 class="area-card-v2__title">Edmond</h3>
-        <p class="area-card-v2__text">Trusted by Edmond families for local and long-distance moves. Same-day service available for urgent moves.</p>
-        <a class="c-button c-button--area" href="<?php echo esc_url(home_url('/service-area/edmond/')); ?>">
-          Edmond Moving Services →
-        </a>
-      </article>
-
-      <article class="area-card-v2">
-        <h3 class="area-card-v2__title">Norman</h3>
-        <p class="area-card-v2__text">Reliable moving for Norman residents and OU students. Apartment moves, home relocations, and storage transport.</p>
-        <a class="c-button c-button--area" href="<?php echo esc_url(home_url('/service-area/norman/')); ?>">
-          Norman Moving Services →
-        </a>
-      </article>
-
-      <article class="area-card-v2">
-        <h3 class="area-card-v2__title">Metro Areas</h3>
-        <p class="area-card-v2__text">Yukon, Moore, Midwest City, Del City, and beyond. If it's in the metro, we'll get you there.</p>
-        <a class="c-button c-button--area" href="<?php echo esc_url(home_url('/service-areas/')); ?>">
-          All Metro Area Moving Services →
-        </a>
-      </article>
+    <div class="service-areas__card">
+      <h2 class="service-areas__title">Where We Work</h2>
+      <p class="service-areas__text">
+        We serve the entire Oklahoma City metro and surrounding areas. If you don’t see your town listed, contact us today and we’ll be happy to help!
+      </p>
+      <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="c-button c-button--dark c-button--large">
+        Contact Us
+      </a>
     </div>
   </div>
 </section>
@@ -408,7 +334,6 @@ document.addEventListener('DOMContentLoaded', () => {
           Call (405) 535-4554
         </a>
       </div>
-      <p class="cta-final__note">Book this week and save $50 on your move</p>
     </div>
   </div>
 </section>
