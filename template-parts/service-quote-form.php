@@ -8,7 +8,7 @@
 
 // Default values - can be overridden before get_template_part()
 $form_title = $form_title ?? 'Get an Instant Estimate';
-$form_subtitle = $form_subtitle ?? 'Fill out the form below for a quick moving quote.';
+$form_subtitle = $form_subtitle ?? 'Fill out the form below for a quick moving estimate.';
 $calculator_shortcode = $calculator_shortcode ?? '[moving_estimator_quick title="Quick Estimate" title_tag="h4"]';
 ?>
 

@@ -12,7 +12,7 @@ $show_breadcrumbs = $show_breadcrumbs ?? true;
 $show_quote_form = $show_quote_form ?? true;
 ?>
 
-<section class="service-hero">
+<section class="service-hero" data-qa="hero">
 	<div class="l-container">
 		<div class="service-hero__wrap">
 
@@ -35,10 +35,10 @@ $show_quote_form = $show_quote_form ?? true;
 				<?php endif; ?>
 
 				<div class="service-hero__actions">
-					<a href="/contact/#estimate" class="c-button c-button--primary">
+					<a href="/contact/#estimate" class="c-button c-button--primary" data-qa="primary-cta">
 						Get Free Estimate
 					</a>
-					<a href="tel:<?php echo esc_attr(get_option('birddog_phone', '(405) 535-4554')); ?>" class="c-button c-button--ghost">
+					<a href="tel:<?php echo esc_attr(get_option('birddog_phone', '(405) 535-4554')); ?>" class="c-button c-button--ghost" data-qa="secondary-cta">
 						Call <?php echo esc_html(get_option('birddog_phone', '(405) 535-4554')); ?>
 					</a>
 				</div>

@@ -1597,8 +1597,19 @@ if (!function_exists('bd_picture')) {
 
     if (empty($d['src_base'])) return;
 
-    $avif = esc_url($d['src_base'] . '.avif');
-    $webp = esc_url($d['src_base'] . '.webp');
+    $stylesheet_uri  = trailingslashit(get_stylesheet_directory_uri());
+    $stylesheet_path = trailingslashit(get_stylesheet_directory());
+    $relative_base   = null;
+    if (strpos($d['src_base'], $stylesheet_uri) === 0) {
+      $relative_base = $stylesheet_path . ltrim(substr($d['src_base'], strlen($stylesheet_uri)), '/');
+    }
+
+    $avif_path = $relative_base ? $relative_base . '.avif' : null;
+    $webp_path = $relative_base ? $relative_base . '.webp' : null;
+    $fallback_path = $relative_base ? $relative_base . '.' . $d['fallback_ext'] : null;
+
+    $avif = ($avif_path && file_exists($avif_path)) ? esc_url($d['src_base'] . '.avif') : '';
+    $webp = ($webp_path && file_exists($webp_path)) ? esc_url($d['src_base'] . '.webp') : '';
     $fallback = esc_url($d['src_base'] . '.' . $d['fallback_ext']);
 
     $attr = [];
@@ -1611,8 +1622,12 @@ if (!function_exists('bd_picture')) {
 
     echo '<picture>';
     if (!empty($d['enable_sources'])) {
-      echo '<source type="image/avif" srcset="' . $avif . '" sizes="' . esc_attr($d['sizes']) . '">';
-      echo '<source type="image/webp" srcset="' . $webp . '" sizes="' . esc_attr($d['sizes']) . '">';
+      if ($avif) {
+        echo '<source type="image/avif" srcset="' . $avif . '" sizes="' . esc_attr($d['sizes']) . '">';
+      }
+      if ($webp) {
+        echo '<source type="image/webp" srcset="' . $webp . '" sizes="' . esc_attr($d['sizes']) . '">';
+      }
     }
     echo '<img src="' . $fallback . '" alt="' . esc_attr($d['alt']) . '" ' . implode(' ', $attr) . ' />';
     echo '</picture>';
@@ -1623,6 +1638,43 @@ if (!function_exists('bd_picture')) {
     }
   }
 }
+
+add_action('wp_head', function () {
+  if ( ! is_page_template( array(
+    'page-templates/page-residential-moving.php',
+    'page-templates/page-apartment-moving.php',
+    'page-templates/page-commercial-moving.php',
+    'page-templates/page-junk-removal.php',
+  ) ) ) {
+    return;
+  }
+
+  $critical_css = '
+.svc{display:grid;gap:clamp(3rem,6vw,4.5rem);padding-bottom:clamp(3rem,6vw,5rem);}
+.svc-hero{position:relative;overflow:hidden;color:#0f172a;background:#0f172a;}
+.svc-hero__background{position:absolute;inset:0;z-index:0;}
+.svc-hero__background picture,.svc-hero__background img{width:100%;height:100%;object-fit:cover;display:block;}
+.svc-hero__overlay{position:absolute;inset:0;background:linear-gradient(115deg,rgba(15,23,42,.92) 0%,rgba(15,23,42,.75) 42%,rgba(15,23,42,.35) 68%,rgba(15,23,42,.1) 100%);mix-blend-mode:multiply;}
+.svc-hero__inner{position:relative;z-index:1;display:grid;gap:clamp(2rem,4vw,3.5rem);padding:clamp(3rem,8vw,6rem) clamp(1.5rem,6vw,5rem);max-width:1200px;margin:0 auto;}
+.svc-hero__copy{display:grid;gap:clamp(1rem,2vw,1.5rem);max-width:640px;}
+.svc-hero__eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.72);}
+.svc-hero__title{margin:0;font-size:clamp(2.3rem,4.1vw,3.8rem);line-height:1.05;color:#fff;}
+.svc-hero__lead{font-size:clamp(1.05rem,2.2vw,1.25rem);color:rgba(255,255,255,.85);}
+.svc-hero__actions{display:flex;flex-wrap:wrap;gap:.75rem;}
+.svc-btn{display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1.4rem;font-weight:600;border-radius:999px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease;}
+.svc-btn--accent{background:#facc15;color:#0f172a;box-shadow:0 10px 35px rgba(250,204,21,.25);}
+.svc-btn--ghost{background:rgba(15,23,42,.2);color:#fff;border:1px solid rgba(255,255,255,.32);}
+.svc-hero__chips{display:flex;flex-wrap:wrap;gap:.5rem 1rem;color:rgba(255,255,255,.78);padding:0;margin:0;list-style:none;}
+.svc-hero__chips li{display:flex;align-items:center;}
+.svc-hero__chips li::before{content:"•";margin-right:.5rem;}
+.svc-hero__cards{display:grid;gap:1rem;align-content:start;color:#0f172a;}
+.svc-hero__card{background:#fff;border-radius:18px;padding:1.25rem;min-width:180px;box-shadow:0 20px 50px rgba(15,23,42,.18);display:grid;gap:.3rem;text-align:center;}
+.svc-hero__card--alt{background:linear-gradient(135deg,#22d3ee,#0ea5e9);}
+@media (min-width:768px){.svc-hero__inner{grid-template-columns:minmax(0,1fr) auto;align-items:center;}}
+  ';
+
+  echo '<style id="bd-service-critical-css">' . trim( preg_replace( '/\s+/', ' ', $critical_css ) ) . '</style>';
+}, 8);
 
 // Optional preload hook for LCP hero image (runs once per request if flagged)
 add_action('wp_head', function(){
@@ -1727,7 +1779,7 @@ CSS;
             <?php if (in_array('name',$fields,true)) : ?><div class="bd-field"><label class="sr-only" for="bdhf-name">Name</label><input id="bdhf-name" name="name" type="text" placeholder="Your name" required></div><?php endif; ?>
             <?php if (in_array('phone',$fields,true)) : ?><div class="bd-field"><label class="sr-only" for="bdhf-phone">Phone</label><input id="bdhf-phone" name="phone" type="tel" placeholder="(405) 555-1234" required></div><?php endif; ?>
             <?php if (in_array('email',$fields,true)) : ?><div class="bd-field"><label class="sr-only" for="bdhf-email">Email</label><input id="bdhf-email" name="email" type="email" placeholder="you@example.com" required></div><?php endif; ?>
-            <div class="bd-field bd-field--submit"><button class="bd-button" type="submit">Get Quote →</button></div>
+            <div class="bd-field bd-field--submit"><button class="bd-button" type="submit">Get Estimate →</button></div>
           </div>
           <?php echo bd_forms_hidden_calc(); ?>
         </form>
@@ -1735,7 +1787,7 @@ CSS;
       <?php return ob_get_clean();
     });
 
-    // Shortcode: Full quote form
+    // Shortcode: Full estimate form
     add_shortcode('bd_full_quote_form', function($atts){
       $swap = bd_forms_wpforms_swap_markup('bd-form--full');
       if ($swap) return $swap;
@@ -1805,3 +1857,38 @@ CSS;
   }
   bd_forms_boot();
 }
+
+// BirdDog article template assets.
+if ( ! function_exists( 'bd_enqueue_article_assets' ) ) {
+  /**
+   * Enqueue CSS/JS for the BirdDog article template.
+   */
+  function bd_enqueue_article_assets() {
+    if ( ! is_singular( 'post' ) ) {
+      return;
+    }
+
+    $post_id  = get_queried_object_id();
+    $template = $post_id ? get_page_template_slug( $post_id ) : '';
+
+    if ( 'single-bd-article.php' !== $template ) {
+      return;
+    }
+
+    $dir = get_stylesheet_directory();
+    $uri = get_stylesheet_directory_uri();
+
+    $css_path = '/assets/css/bd-article.css';
+    $js_path  = '/assets/js/bd-article.js';
+
+    if ( file_exists( $dir . $css_path ) ) {
+      wp_enqueue_style( 'bd-article', $uri . $css_path, array(), filemtime( $dir . $css_path ) );
+    }
+
+    if ( file_exists( $dir . $js_path ) ) {
+      wp_enqueue_script( 'bd-article', $uri . $js_path, array( 'jquery' ), filemtime( $dir . $js_path ), true );
+    }
+  }
+  add_action( 'wp_enqueue_scripts', 'bd_enqueue_article_assets' );
+}
+

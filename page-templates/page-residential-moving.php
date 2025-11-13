@@ -1,352 +1,235 @@
 <?php
 /**
  * Template Name: Residential Moving Service
- * Description: Complete residential moving service page with vignette hero
  *
- * @package Bird_Dog_Moving
+ * Unified service layout used for residential and commercial pages.
+ *
+ * @package gp-child-swiftrooter
  */
 
 get_header();
-?>
 
-<main class="service-page service-page--residential" id="main-content">
+$content = array(
+	'hero' => array(
+		'title'       => 'Residential Movers OKC: Making Your House a Home',
+		'eyebrow'     => 'Local • Licensed • Full-Service',
+		'lead'        => 'Moving to a new home is a huge milestone. It’s the start of a new chapter, filled with possibility. But let\'s be real—the process of getting there can feel overwhelming. At Bird Dog Moving, we believe you should be excited about your new home, not stressed about how to get your life there. As your dependable residential movers in OKC, our job is simple: to make your move easy, smooth, and worry-free.',
+		'primary_cta' => array(
+			'label' => 'Get My Free Residential Moving Estimate',
+			'url'   => '/contact/#estimate',
+		),
+		'secondary_cta' => array(
+			'label' => 'Call (405) 535-4554',
+			'url'   => 'tel:+14055354554',
+		),
+		'chips'       => array(
+			'Personalized, Friendly Service',
+			'Licensed & Insured Crews',
+			'Local Expertise Across OKC',
+		),
+		'image' => array(),
+	),
+	'benefits_heading' => 'Why Choose Bird Dog as Your Local Movers in OKC?',
+	'benefits_lead'    => 'Trustworthy crews, honest pricing, and a move plan customized to your home.',
+	'benefits'         => array(
+		array(
+			'title' => 'Personalized, Friendly Service',
+			'desc'  => 'We listen to what you need and build a moving plan that fits. Our local team stays in touch and keeps you informed every step of the way.',
+		),
+		array(
+			'title' => 'We Handle Your Belongings with Care',
+			'desc'  => 'From professional-grade blankets to careful handling of fragile items, we treat your belongings as if they were our own.',
+		),
+		array(
+			'title' => 'Unmatched Local Expertise',
+			'desc'  => 'We know OKC neighborhoods—from Nichols Hills to Norman—so we can plan routes and logistics that save you time.',
+		),
+		array(
+			'title' => 'Honest, Straightforward Pricing',
+			'desc'  => 'Transparent rates, no hidden fees, and upfront communication so you always know what to expect.',
+		),
+	),
+	'service_details_heading' => 'What’s Included in Your Residential Move',
+	'service_details_lead'    => 'Comprehensive moving services you can mix and match for total peace of mind.',
+	'service_details'         => array(
+		array(
+			'title'  => 'House, Apartment, and Condo Moving',
+			'points' => array(
+				'Experienced crews for homes of every size.',
+				'Logistics tailored to HOAs, elevators, and parking rules.',
+				'Flexible scheduling to fit your closing date or lease.',
+			),
+		),
+		array(
+			'title'  => 'Expert Loading & Unloading',
+			'points' => array(
+				'Careful handling to protect your belongings and property.',
+				'Efficient truck loading for safe transport.',
+				'Room-by-room placement in your new home.',
+			),
+		),
+		array(
+			'title'  => 'Furniture Disassembly & Reassembly',
+			'points' => array(
+				'Beds, tables, and large furniture disassembled and reassembled where you want them.',
+				'Professional-grade tools and techniques to protect finishes.',
+				'Smart labeling so nothing is misplaced.',
+			),
+		),
+		array(
+			'title'  => 'Packing & Unpacking Services',
+			'points' => array(
+				'Full, partial, or fragile-only packing with high-quality materials.',
+				'Kitchen, decor, books, and more wrapped and labeled for easy unpacking.',
+				'Optional unpacking so you can settle in faster.',
+			),
+		),
+		array(
+			'title'  => 'Specialty Item Moving',
+			'points' => array(
+				'Pianos, antiques, gun safes, and delicate electronics handled safely.',
+				'Extra padding and protection for high-value pieces.',
+				'Coordinated logistics for unique items or storage transfers.',
+			),
+		),
+		array(
+			'title'  => 'Floor & Wall Protection',
+			'points' => array(
+				'Floor runners, door jamb protectors, and stair padding prevent scuffs.',
+				'Clean pathways and protective wraps for high-traffic areas.',
+				'Deposit-friendly approach for rentals, condos, and HOAs.',
+			),
+		),
+	),
+	'tools_heading' => 'Plan Your Move in Minutes',
+	'tools_lead'    => 'Interactive tools and resources tailored to Oklahoma homes.',
+	'tools'         => array(
+		array(
+			'title'   => 'Instant Moving Estimate',
+			'desc'    => 'Tell us about your home size, inventory, and timing. We send a clear estimate range with crew size recommendations.',
+			'content' => do_shortcode( '[wpforms id="248" title="false" description="false"]' ),
+		),
+		array(
+			'title'   => 'Residential Move Checklist',
+			'desc'    => 'Download our pre-move checklist so you can tackle utilities, packing, and change-of-address without the scramble.',
+			'content' => sprintf(
+				'<a class="svc-tools__link" href="%1$s">Download the checklist →</a>',
+				esc_url( '/resources/move-day-checklist-okc/' )
+			),
+		),
+		array(
+			'title'   => 'Hourly Pricing Guide',
+			'desc'    => 'Understand how crew sizes, travel time, and materials factor into your total bill so you can budget confidently.',
+			'content' => sprintf(
+				'<a class="svc-tools__link" href="%1$s">See pricing scenarios →</a>',
+				esc_url( '/pricing/' )
+			),
+		),
+	),
+	'process_heading' => 'How Our Residential Moving Process Works',
+	'process_lead'    => 'Simple, transparent steps from the first estimate to your final walkthrough.',
+	'process'         => array(
+		array(
+			'step'  => '01',
+			'title' => 'Get Your Free, No-Hassle Estimate',
+			'desc'  => 'Reach out online or by phone to share the basics—home size, move date, and any specialty items. We send a clear estimate with no obligation.',
+		),
+		array(
+			'step'  => '02',
+			'title' => 'Build Your Custom Plan',
+			'desc'  => 'We confirm timing, crew size, and logistics (elevator reservations, parking, HOA rules) so moving day runs exactly to plan.',
+		),
+		array(
+			'step'  => '03',
+			'title' => 'Professional Packing & Prep',
+			'desc'  => 'Choose full or partial packing. We use premium materials to protect everything from glassware to heirlooms, labeling every box.',
+		),
+		array(
+			'step'  => '04',
+			'title' => 'Move Day Execution',
+			'desc'  => 'Our uniformed crew arrives on time, protects high-traffic areas, loads efficiently, and transports your belongings safely.',
+		),
+		array(
+			'step'  => '05',
+			'title' => 'Unload & Setup',
+			'desc'  => 'We place items where you want them, reassemble furniture, and double-check each room before wrapping up.',
+		),
+		array(
+			'step'  => '06',
+			'title' => 'Follow-Up & Support',
+			'desc'  => 'We check in after your move for any quick fixes, debris pickup, or support you need during your first week in the new home.',
+		),
+	),
+	'autority_heading' => 'Expert Advice for Oklahoma City Moves',
+	'autority_lead'    => 'Actionable insights families ask us for every day.',
+	'autority_sections' => array(
+		array(
+			'heading' => 'How Much Do Residential Moves Cost in OKC?',
+			'body'    => 'Typical OKC home moves range from $480 to $1,150 depending on square footage, crew size, and distance. Our estimates include professional materials, surface protection, and basic valuation—no hidden fuel or weekend fees.',
+		),
+		array(
+			'heading' => 'Protecting Your New Home (and Your Old One)',
+			'body'    => 'We coordinate with HOAs, apartments, and property managers to reserve elevators, loading zones, and provide insurance certificates. On move day, we cover floors, corners, and banisters to protect deposits and finishes.',
+		),
+		array(
+			'heading' => 'Licensed, Insured, and Background Checked',
+			'body'    => 'Bird Dog Moving is fully licensed in Oklahoma with $2M liability coverage. Every crew member is background-checked, trained, and committed to treating your home with respect.',
+		),
+	),
+	'testimonials_heading' => 'What Our Oklahoma City Neighbors Are Saying',
+	'testimonials_lead'    => 'Real moves, real families, zero stress.',
+	'testimonials'         => array(
+		array(
+			'quote'  => 'Bird Dog Moving was incredible from start to finish. The crew was professional, hard-working, and so careful with all our furniture.',
+			'author' => 'The Johnson Family, Edmond',
+		),
+		array(
+			'quote'  => 'I can\'t recommend Bird Dog enough. They moved us into our new home in Yukon, and the whole team was fantastic.',
+			'author' => 'Michael B., Yukon',
+		),
+		array(
+			'quote'  => 'Moving is the worst, but Bird Dog actually made it easy. They were straightforward with their pricing and did an amazing job.',
+			'author' => 'Laura P., The Village',
+		),
+	),
+	'faqs_heading' => 'Residential Moving FAQs',
+	'faqs_lead'    => 'Straight answers to the questions homeowners ask most.',
+	'faqs'         => array(
+		array(
+			'q' => 'How far in advance should I book my residential move?',
+			'a' => 'Two to four weeks is ideal—especially during peak months (May through September). We can often accommodate rush moves inside 48 hours depending on crew availability.',
+		),
+		array(
+			'q' => 'Do you provide packing materials?',
+			'a' => 'Yes. We stock wardrobe boxes, dish packs, TV crates, and eco-friendly totes. Choose materials only or add full packing/unpacking to your estimate.',
+		),
+		array(
+			'q' => 'Can you help with long-distance moves?',
+			'a' => 'We handle intrastate Oklahoma moves and can coordinate trusted partners for interstate relocations. Ask your coordinator for long-haul guidance.',
+		),
+		array(
+			'q' => 'Are you insured and background checked?',
+			'a' => 'Absolutely. Every mover completes a background check and training program. We carry $2M+ in liability and cargo coverage.',
+		),
+	),
+	'final_heading' => 'Let’s Get You Moved into Your New Home',
+	'final_lead'    => 'Get a personalized residential moving estimate in minutes—no pressure, just honest pricing.',
+	'related_services' => array(
+		array(
+			'title' => 'Packing & Unpacking Services',
+			'link'  => '/packers-and-movers-okc/',
+		),
+		array(
+			'title' => 'Apartment & Condo Moves',
+			'link'  => '/residential-moving/apartment/',
+		),
+		array(
+			'title' => 'Piano & Specialty Moving',
+			'link'  => '/specialty-moving/',
+		),
+	),
+);
 
-	<!-- Hero Section: Vignette with Home Moving -->
-	<section class="hero-v2 hero-residential" aria-labelledby="hero-title">
-		<div class="hero-v2__background">
-			<?php
-			bd_picture([
-				'src_base'      => get_stylesheet_directory_uri() . '/assets/optimized/hero/residential-hero', // ADJUST basename
-				'fallback_ext'  => 'jpg',
-				'alt'           => 'Bird Dog Moving large capacity truck for residential moves',
-				'width'         => 1536,
-				'height'        => 864,
-				'class'         => 'hero__media',
-				'sizes'         => '100vw',
-				'loading'       => 'eager',
-				'decoding'      => 'async',
-				'fetchpriority' => 'high',
-			]);
-			?>
-			<div class="hero-v2__overlay"></div>
-		</div>
+require get_stylesheet_directory() . '/template-parts/service-page.php';
 
-		<div class="l-container hero-v2__container">
-			<div class="hero-v2__content">
-				<div class="hero-v2__badge">
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-						<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-						<polyline points="9 22 9 12 15 12 15 22"></polyline>
-					</svg>
-					Residential Moving • Oklahoma City
-				</div>
-
-				<h1 id="hero-title" class="hero-v2__title">
-					Professional <span class="hero-v2__title-accent">Home Moving</span> Services
-				</h1>
-
-				<p class="hero-v2__lead">
-					From studio apartments to 5-bedroom homes, we handle every residential move with care and professionalism. Your trusted Oklahoma City movers.
-				</p>
-
-				<div class="hero-v2__actions">
-					<a class="c-button c-button--accent c-button--large" href="/contact/#estimate">
-						Get Free Estimate
-						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<line x1="5" y1="12" x2="19" y2="12"></line>
-							<polyline points="12 5 19 12 12 19"></polyline>
-						</svg>
-					</a>
-					<a class="c-button c-button--ghost-light c-button--large" href="tel:+14055354554">
-						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-						</svg>
-						(405) 535-4554
-					</a>
-				</div>
-
-				<div class="hero-v2__trust">
-					<div class="trust-stat">
-						<strong>Studio-5BR</strong>
-						<span>All Home Sizes</span>
-					</div>
-					<div class="trust-stat">
-						<strong>Full Service</strong>
-						<span>Pack to Unpack</span>
-					</div>
-					<div class="trust-stat">
-						<strong>Licensed</strong>
-						<span>Fully Insured</span>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- Features Section -->
-	<section class="service-features">
-		<div class="l-container">
-			<header class="section-header">
-				<h2>What's Included in Your Residential Move</h2>
-				<p class="section-lead">Complete moving services tailored to your home</p>
-			</header>
-
-			<div class="features-grid">
-				<div class="feature-card">
-					<div class="feature-card__icon">
-						<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-						</svg>
-					</div>
-					<h3>Professional Packing</h3>
-					<p>Full or partial packing services with quality materials. We handle everything from dishes to clothing with expert care.</p>
-				</div>
-
-				<div class="feature-card">
-					<div class="feature-card__icon">
-						<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<rect x="3" y="3" width="7" height="7"></rect>
-							<rect x="14" y="3" width="7" height="7"></rect>
-							<rect x="14" y="14" width="7" height="7"></rect>
-							<rect x="3" y="14" width="7" height="7"></rect>
-						</svg>
-					</div>
-					<h3>Furniture Protection</h3>
-					<p>Blankets, wrap, and padding for all furniture. Disassembly and reassembly of beds, tables, and more included.</p>
-				</div>
-
-				<div class="feature-card">
-					<div class="feature-card__icon">
-						<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<path d="M18 18.5a1.5 1.5 0 0 1-1.5-1.5 1.5 1.5 0 0 1 1.5-1.5 1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5m1.5-9 1.96 2.5H17V9.5m-11 9A1.5 1.5 0 0 1 4.5 17 1.5 1.5 0 0 1 6 15.5 1.5 1.5 0 0 1 7.5 17 1.5 1.5 0 0 1 6 18.5M20 8h-3V4H3c-1.11 0-2 .89-2 2v11h2a3 3 0 0 0 3 3 3 3 0 0 0 3-3h6a3 3 0 0 0 3 3 3 3 0 0 0 3-3h2v-5l-3-4z" fill="currentColor"/>
-						</svg>
-					</div>
-					<h3>Fleet of Trucks</h3>
-					<p>From cargo vans to 26-foot trucks, we have the right vehicle for any size home move.</p>
-				</div>
-
-				<div class="feature-card">
-					<div class="feature-card__icon">
-						<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-						</svg>
-					</div>
-					<h3>Fully Insured</h3>
-					<p>Complete insurance coverage for your belongings throughout the entire move. Licensed and bonded.</p>
-				</div>
-
-				<div class="feature-card">
-					<div class="feature-card__icon">
-						<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<circle cx="12" cy="12" r="10"></circle>
-							<polyline points="12 6 12 12 16 14"></polyline>
-						</svg>
-					</div>
-					<h3>Flexible Scheduling</h3>
-					<p>Evenings and weekends available. We work around your schedule to minimize disruption.</p>
-				</div>
-
-				<div class="feature-card">
-					<div class="feature-card__icon">
-						<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-							<circle cx="12" cy="10" r="3"></circle>
-						</svg>
-					</div>
-					<h3>Local Expertise</h3>
-					<p>We know OKC neighborhoods inside and out. From Nichols Hills to Moore, we navigate efficiently.</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- Process Section -->
-	<section class="service-process">
-		<div class="l-container">
-			<header class="section-header">
-				<h2>How Your Residential Move Works</h2>
-				<p class="section-lead">Simple, stress-free process from start to finish</p>
-			</header>
-
-			<div class="process-timeline">
-				<div class="process-step">
-					<div class="process-step__number">1</div>
-					<div class="process-step__content">
-						<h3>Free Estimate</h3>
-						<p>Contact us for a no-obligation estimate. We'll ask about your home size, belongings, and any special requirements to provide accurate pricing.</p>
-					</div>
-				</div>
-
-				<div class="process-step">
-					<div class="process-step__number">2</div>
-					<div class="process-step__content">
-						<h3>Schedule Your Move</h3>
-						<p>Choose a date and time that works for you. We'll confirm your crew, provide pre-move tips, and answer any questions.</p>
-					</div>
-				</div>
-
-				<div class="process-step">
-					<div class="process-step__number">3</div>
-					<div class="process-step__content">
-						<h3>Pack & Load</h3>
-						<p>Our team arrives on time with all equipment. We protect your furniture, carefully pack remaining items, and load everything securely.</p>
-					</div>
-				</div>
-
-				<div class="process-step">
-					<div class="process-step__number">4</div>
-					<div class="process-step__content">
-						<h3>Safe Transport</h3>
-						<p>We drive carefully to your new home, treating your belongings as if they were our own. GPS tracking available for peace of mind.</p>
-					</div>
-				</div>
-
-				<div class="process-step">
-					<div class="process-step__number">5</div>
-					<div class="process-step__content">
-						<h3>Unload & Setup</h3>
-						<p>We unload everything at your new location, place items where you want them, and reassemble furniture. You're moved in and ready to settle.</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- Pricing Section -->
-	<section class="service-pricing">
-		<div class="l-container">
-			<header class="section-header">
-				<h2>Transparent Residential Moving Pricing</h2>
-				<p class="section-lead">No hidden fees, no surprises</p>
-			</header>
-
-			<div class="pricing-grid">
-				<div class="pricing-card">
-					<div class="pricing-card__header">
-						<h3>Studio / 1BR</h3>
-						<div class="pricing-card__price">
-							<span class="amount">$120/hr</span>
-							<span class="unit">2 movers + truck</span>
-						</div>
-					</div>
-					<ul class="pricing-card__features">
-						<li>2-3 hour minimum</li>
-						<li>Basic furniture protection</li>
-						<li>Local moves only</li>
-						<li>Standard equipment</li>
-					</ul>
-					<a href="/contact/#estimate" class="c-button c-button--outline">Get Estimate</a>
-				</div>
-
-				<div class="pricing-card pricing-card--featured">
-					<span class="pricing-card__badge">Most Popular</span>
-					<div class="pricing-card__header">
-						<h3>2-3BR Home</h3>
-						<div class="pricing-card__price">
-							<span class="amount">$150/hr</span>
-							<span class="unit">3 movers + truck</span>
-						</div>
-					</div>
-					<ul class="pricing-card__features">
-						<li>4-6 hour typical duration</li>
-						<li>Full furniture protection</li>
-						<li>Packing materials included</li>
-						<li>Assembly/disassembly</li>
-					</ul>
-					<a href="/contact/#estimate" class="c-button c-button--primary">Get Estimate</a>
-				</div>
-
-				<div class="pricing-card">
-					<div class="pricing-card__header">
-						<h3>4BR+ Home</h3>
-						<div class="pricing-card__price">
-							<span class="amount">Custom</span>
-							<span class="unit">Quote required</span>
-						</div>
-					</div>
-					<ul class="pricing-card__features">
-						<li>4+ movers + truck(s)</li>
-						<li>Full-day service</li>
-						<li>Complete packing available</li>
-						<li>Storage options</li>
-					</ul>
-					<a href="/contact/#estimate" class="c-button c-button--outline">Get Estimate</a>
-				</div>
-			</div>
-
-			<p class="pricing-note">
-				*Prices are estimates. Final cost depends on distance, access, and amount of belongings.
-				<a href="/contact/#estimate">Get your free custom estimate</a>
-			</p>
-		</div>
-	</section>
-
-	<!-- FAQ Section -->
-	<section class="service-faq">
-		<div class="l-container">
-			<header class="section-header">
-				<h2>Residential Moving FAQs</h2>
-			</header>
-
-			<div class="faq-list">
-				<details class="faq-item">
-					<summary>How far in advance should I book my residential move?</summary>
-					<p>We recommend booking 2-4 weeks in advance, especially during peak season (May-September). However, we often accommodate last-minute moves within 48 hours based on availability.</p>
-				</details>
-
-				<details class="faq-item">
-					<summary>Do you provide packing materials?</summary>
-					<p>Yes! We offer boxes, tape, bubble wrap, and packing paper. You can purchase materials separately or include full packing service in your quote for maximum convenience.</p>
-				</details>
-
-				<details class="faq-item">
-					<summary>How long does a typical home move take?</summary>
-					<p>Studio/1BR: 2-4 hours. 2-3BR: 4-7 hours. 4BR+: 7-12 hours. Actual time depends on the amount of belongings, distance, stairs, and access at both locations.</p>
-				</details>
-
-				<details class="faq-item">
-					<summary>What items won't you move?</summary>
-					<p>We cannot transport hazardous materials (paint, chemicals, propane), perishable food, plants, or pets. For safety and legal reasons, we also can't move firearms or ammunition.</p>
-				</details>
-
-				<details class="faq-item">
-					<summary>Do you disassemble and reassemble furniture?</summary>
-					<p>Yes! Beds, tables, desks, and other furniture requiring disassembly are included at no extra charge. We bring all necessary tools and hardware.</p>
-				</details>
-
-				<details class="faq-item">
-					<summary>What's your cancellation policy?</summary>
-					<p>We require 48-hour notice for cancellations to avoid fees. Rescheduling is free with 24-hour notice. We understand plans change and work with you when possible.</p>
-				</details>
-			</div>
-		</div>
-	</section>
-
-	<!-- CTA Section -->
-	<section class="service-cta">
-		<div class="l-container">
-			<div class="cta-box">
-				<h2>Ready to Move? Let's Get Started</h2>
-				<p>Get your free estimate in minutes. No hidden fees, no pressure—just honest pricing and professional service.</p>
-				<div class="cta-actions">
-					<a href="/contact/#estimate" class="c-button c-button--accent c-button--large">
-						Get Free Estimate
-						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<line x1="5" y1="12" x2="19" y2="12"></line>
-							<polyline points="12 5 19 12 12 19"></polyline>
-						</svg>
-					</a>
-					<a href="tel:+14055354554" class="c-button c-button--ghost-light c-button--large">
-						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-						</svg>
-						Call (405) 535-4554
-					</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-</main>
-
-<?php get_footer(); ?>
+get_footer();

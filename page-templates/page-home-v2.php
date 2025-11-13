@@ -1,341 +1,206 @@
 <?php
-/*
-Template Name: Homepage V2 — Visual Redesign
-*/
+/**
+ * Template Name: Services (Hub) — SEO-amended
+ * Description: Primary Services hub with polished cards and advisory strip.
+ */
+get_header();
 
-get_header(); ?>
+// CONFIG — edit or wire to ACF later
+$primary_services = [
+  [
+    'title'   => 'Residential Moving',
+    'url'     => '/residential-moving/',
+    'excerpt' => 'Licensed, local crews for apartments, homes, and townhomes—packing options available.',
+    'img'     => get_stylesheet_directory_uri() . '/assets/img/services/residential.webp',
+    'chip'    => 'Most Popular',
+  ],
+  [
+    'title'   => 'Commercial & Office Moving',
+    'url'     => '/commercial-moving/',
+    'excerpt' => 'Office relocations with minimal downtime—planning, staging, and weekend moves.',
+    'img'     => get_stylesheet_directory_uri() . '/assets/img/services/commercial.webp',
+    'chip'    => 'Business Ready',
+  ],
+  [
+    'title'   => 'Specialty Moves (Overview)',
+    'url'     => '/specialty-moving/',
+    'excerpt' => 'Pianos, safes, fitness equipment, antiques—precision handling by trained pros.',
+    'img'     => get_stylesheet_directory_uri() . '/assets/img/services/specialty.webp',
+    'chip'    => 'Handled With Care',
+  ],
+];
 
-<!-- Hero Section with Real Truck Background -->
-<section class="hero-v2 hero-v2--disciplined">
-  <div class="hero-v2__background">
-    <?php
-    bd_picture([
-      'src_base'      => get_stylesheet_directory_uri() . '/assets/optimized/hero/home-hero', // ADJUST basename
-      'fallback_ext'  => 'jpg',
-      'alt'           => 'Bird Dog Moving truck and crew in Oklahoma City',
-      'width'         => 1536,
-      'height'        => 864,
-      'class'         => 'hero__media',
-      'sizes'         => '100vw',
-      'loading'       => 'eager',
-      'decoding'      => 'async',
-      'fetchpriority' => 'high',
-    ]);
-    ?>
-    <div class="hero-v2__overlay"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/bird-dog-moving-van-branded.jpg' ); ?>" alt="Bird Dog Moving truck at sunset- Professional residential moving services" loading="lazy" width="1920" height="1440"></div>
-  </div>
-  
-  <div class="l-container hero-v2__container hero-v2__container--single">
-    <div class="hero-v2__content">
-      <div class="hero-v2__badge">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-        </svg>
-        Bird Dog Moving • Oklahoma City
-      </div>
+// Advisory strip: link to your DIY vs Pro guide (no longform on hub)
+$advice_card = [
+  'title'   => 'DIY vs Professional Movers: Apartment Edition (2025)',
+  'excerpt' => 'When DIY actually saves—and when licensed movers protect your time, deposit, and back.',
+  'url'     => '/resources/diy-vs-professional-movers-apartment-okc-2025/',
+];
 
-      <h1 class="hero-v2__title">
-        The <span class="--color-accent">Moving Company</span><br>
-        In Oklahoma City<br>
-        <span class="--color-accent">You Can Count On</span>
-      </h1>
+// Safety: ensure we don’t surface locations
+$hide_locations = FALSE;
+?>
 
-      <p class="hero-v2__lead">
-        Hometown Team, Family-Owned • Licensed &amp; Insured • Focused on Keeping Your Move Simple
-      </p>
-
-      <!-- Quick Estimate Form -->
-      <div class="hero-v2__form">
-        <?php echo do_shortcode('[wpforms id="123" title="false" description="false"]'); ?>
-      </div>
-
-      <div class="hero-v2__trust">
-        <div class="trust-stat">
-          <strong>500+</strong>
-          <span>Moves This Year</span>
+<!-- CURSOR: Verify branch slugs below (residential-movers-okc, commercial-movers-okc, packing-services-okc, junk-removal-okc). Update hrefs if your slugs differ; keep anchor text unchanged. Also verify base service URLs used in $primary_services (residential-moving, commercial-moving, specialty-moving). -->
+$1
+  <!-- HERO (asymmetric, services-leaning) -->
+  <section class="svcs__hero" aria-labelledby="svcs-hero-title">
+    <div class="svcs__hero-inner">
+      <div class="svcs__hero-copy">
+        <h1 id="svcs-hero-title" class="svcs__title">Moving Services Built for OKC</h1>
+        <p class="svcs__kicker">From apartments to offices, get a plan that fits your timeline, access, and budget—without surprises.</p>
+        <!-- SEO insert: professional movers Oklahoma City + exact phrase coverage for hub -->
+        <p class="svcs__seo">Your professional movers in Oklahoma City offering residential, office, and specialty moving services in Oklahoma City.</p>
+        <div class="svcs__hero-ctas">
+          <a class="bd-btn bd-btn--accent" href="/#quote">Get Free Quote</a>
+          <a class="bd-btn bd-btn--secondary" href="/contact/">Talk to a Coordinator</a>
         </div>
-        <div class="trust-stat">
-          <strong>A+</strong>
-          <span>BBB Rating</span>
-        </div>
-        <div class="trust-stat">
+        <!-- SEO insert: free moving estimate link (text-only to avoid CTA crowding) -->
+        <p class="svcs__hero-mini"><a href="/pricing/">Get your free moving estimate</a></p>
+        <ul class="svcs__chips" role="list">
+          <li>Licensed &amp; Insured</li>
+          <li>Local Crews</li>
+          <li>Transparent Pricing</li>
+        </ul>
+      </div>
+      <div class="svcs__hero-art" aria-hidden="true">
+        <div class="svcs__hero-card">
           <strong>4.9★</strong>
-          <span>Google Reviews</span>
+          <span>500+ local reviews</span>
+        </div>
+        <div class="svcs__hero-card svcs__hero-card--accent">
+          <strong>Same-Week</strong>
+          <span>openings available</span>
         </div>
       </div>
     </div>
-  </div>
- <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const hero = document.querySelector('.hero-v2');
-  const img = hero?.querySelector('.hero-v2__media--svg image');
+  </section>
 
-  if (!img) return;
+  <!-- PRIMARY SERVICES (staggered cards) -->
+  <section class="svcs__section" aria-labelledby="svcs-primary-title">
+    <div class="svcs__section-head">
+      <h2 id="svcs-primary-title" class="svcs__section-title">Primary Services</h2>
+      <p class="svcs__section-sub">Start with the core move type—details and add-ons come later.</p>
+    </div>
 
-  const preload = new Image();
-  const src = img.getAttribute('href') || img.getAttribute('xlink:href');
+    <div class="svcs__grid svcs__grid--primary">
+      <?php foreach ($primary_services as $s): ?>
+        <article class="svcs-card">
+          <div class="svcs-card__media">
+            <!-- SEO fix: meaningful alt text per card -->
+            <img src="<?php echo esc_url($s['img']); ?>" alt="<?php echo esc_attr($s['title']); ?> in OKC" width="640" height="360" loading="lazy" />
+          </div>
+          <div class="svcs-card__body">
+            <div class="svcs-card__chip"><?php echo esc_html($s['chip']); ?></div>
+            <h3 class="svcs-card__title">
+              <a href="<?php echo esc_url($s['url']); ?>"><?php echo esc_html($s['title']); ?></a>
+            </h3>
+            <p class="svcs-card__excerpt"><?php echo esc_html($s['excerpt']); ?></p>
+            <a class="svcs-card__link" href="<?php echo esc_url($s['url']); ?>">
+              Explore Service <span aria-hidden="true">→</span>
+            </a>
+            <!-- SEO inserts: micro-CTAs to OKC branch pages (anchor once per phrase). CURSOR: confirm slugs exist; update hrefs if your site uses different branch URLs. -->
+            <?php if (stripos($s['title'], 'Residential') !== false): ?>
+              <p class="svcs-card__micro">Learn more about our <a href="<?php echo esc_url( home_url('/residential-movers-okc/') ); ?>">residential movers in OKC</a>.</p>
+            <?php elseif (stripos($s['title'], 'Commercial') !== false || stripos($s['title'], 'Office') !== false): ?>
+              <p class="svcs-card__micro">Explore <a href="<?php echo esc_url( home_url('/commercial-movers-okc/') ); ?>">office and commercial moving services in OKC</a>.</p>
+            <?php else: ?>
+              <p class="svcs-card__micro">Need boxes and careful packing? Explore our <a href="<?php echo esc_url( home_url('/packing-services-okc/') ); ?>">packing services in OKC</a>. Need haul-away help? See <a href="<?php echo esc_url( home_url('/junk-removal-okc/') ); ?>">junk removal OKC</a>.</p>
+            <?php endif; ?>
+          </div>
+        </article>
+      <?php endforeach; ?>
+    </div>
+  </section>
 
-  preload.onload = () => hero.classList.add('hero--ready');
-  preload.src = src;
-});
+  <!-- ADVISORY STRIP (DIY vs Pro teaser, no longform here) -->
+  <section class="svcs__advice" aria-labelledby="svcs-advice-title">
+    <div class="svcs__advice-inner">
+      <div class="svcs__advice-copy">
+        <h2 id="svcs-advice-title" class="svcs__advice-title"><?php echo esc_html($advice_card['title']); ?></h2>
+        <p class="svcs__advice-text"><?php echo esc_html($advice_card['excerpt']); ?></p>
+      </div>
+      <div class="svcs__advice-cta">
+        <a class="bd-btn bd-btn--primary" href="<?php echo esc_url($advice_card['url']); ?>">Read the Guide</a>
+        <a class="bd-btn bd-btn--accent" href="/#quote">Get an Estimate</a>
+      </div>
+    </div>
+  </section>
+
+<?php $service_areas = [
+  ['name' => 'Oklahoma City', 'url' => '/service-areas/oklahoma-city/'],
+  ['name' => 'Edmond',        'url' => '/service-areas/edmond/'],
+  ['name' => 'Norman',        'url' => '/service-areas/norman/'],
+  ['name' => 'Moore',         'url' => '/service-areas/moore/'],
+  ['name' => 'Yukon',         'url' => '/service-areas/yukon/'],
+  // …add as needed
+]; ?>
+  <!-- OPTIONAL: Categories scroller (disabled by default; keep shell for future) -->
+  <?php if (!$hide_locations): ?>
+  <section class="svcs__section svcs__section--alt" aria-labelledby="svcs-cats-title">
+    <div class="svcs__section-head">
+      <h2 id="svcs-cats-title" class="svcs__section-title">Browse by Area</h2>
+      <p class="svcs__section-sub">We serve the entire OKC metro.</p>
+    </div>
+    <div class="svcs__cats" role="list" aria-label="Service areas">
+      <?php foreach ($service_areas as $a): ?>
+        <a class="svcs__cat" role="listitem"
+           href="<?php echo esc_url($a['url']); ?>">
+           <?php echo esc_html($a['name']); ?> Moving
+        </a>
+      <?php endforeach; ?>
+    </div>
+  </section>
+  <?php endif; ?>
+
+  <!-- FINAL CTA (dark belt alt so it differs from Resources) -->
+  <section class="svcs__final" aria-label="Ready to book">
+    <div class="svcs__final-inner">
+      <h2 class="svcs__final-title">Ready to Get Moving?</h2>
+      <p class="svcs__final-sub">Lock a date, get crew options, and see transparent ranges.</p>
+      <div class="svcs__final-actions">
+        <a class="bd-btn bd-btn--accent" href="/#quote">Get Free Quote</a>
+        <a class="bd-btn bd-btn--secondary" href="tel:+14055354554">Call (405) 535-4554</a>
+      </div>
+      <!-- SEO insert: Final CTA reinforcement with pricing link -->
+      <p class="svcs__final-seo">Get your <a href="/pricing/">free moving estimate</a> in OKC today.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ItemList JSON-LD describing hub services for enhanced SERP -->
+<?php
+$itemList = [];
+$pos = 1;
+foreach ($primary_services as $s) {
+  $itemList[] = [
+    '@type'   => 'ListItem',
+    'position'=> $pos++,
+    'item'    => [
+      '@type' => 'Service',
+      'name'  => $s['title'],
+      'url'   => home_url( $s['url'] ),
+    ],
+  ];
+}
+?>
+<?php
+$__itemlist_payload = [
+  '@context' => 'https://schema.org',
+  '@type' => 'ItemList',
+  'itemListElement' => $itemList,
+];
+$__itemlist_json = function_exists('wp_json_encode')
+  ? wp_json_encode($__itemlist_payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT)
+  : json_encode($__itemlist_payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+?>
+<script type="application/ld+json">
+<?php echo $__itemlist_json; ?>
+[
+  '@context' => 'https://schema.org',
+  '@type' => 'ItemList',
+  'itemListElement' => $itemList,
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT); ?>
 </script>
-
-</section>
-
-<?php get_template_part( 'template-parts/trust-bar' ); ?>
-
-<!-- Social Proof Bar -->
-<section class="proof-bar">
-  <div class="l-container">
-    <div class="proof-bar__content">
-      <p class="proof-bar__text">Trusted by Oklahoma City families since 2015</p>
-      <div class="proof-bar__badges">
-        <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/badges/google.svg' ); ?>" alt="Google" class="proof-badge" loading="lazy">
-        <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/badges/bbb.svg' ); ?>" alt="BBB A+" class="proof-badge" loading="lazy">
-        <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/badges/yelp.svg' ); ?>" alt="Yelp" class="proof-badge" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Services Section with Illustrations -->
-<section id="services" class="section section--surface services-v2">
-  <div class="l-container">
-    <header class="section__header section__header--centered">
-      <div class="section__eyebrow">What We Do</div>
-      <h2 class="section__title">Moving Services Built Around You</h2>
-      <p class="section__lead">Whether you're moving across town or just need help with the heavy lifting, we've got your back.</p>
-    </header>
-
-    <div class="service-showcase">
-      <article class="service-showcase__item">
-        <div class="service-showcase__visual">
-          <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/bird-dog-truck-vintage-rear.jpg' ); ?>" alt="Bird Dog Moving truck - Professional residential moving services" loading="lazy" width="1920" height="1440">
-        </div>
-        <div class="service-showcase__content">
-          <h3 class="service-showcase__title">Residential Moving</h3>
-          <p class="service-showcase__description">From studio apartments to 5-bedroom homes, we handle every detail. Professional packing, careful loading, and safe delivery to your new place.</p>
-          <ul class="service-showcase__features">
-            <li>Full packing services available</li>
-            <li>Furniture disassembly & reassembly</li>
-            <li>Protection for floors, walls, and doorways</li>
-            <li>Same-day service available</li>
-          </ul>
-          <a href="<?php echo esc_url(home_url('/services/residential-moving-services/')); ?>" class="c-button c-button--secondary" aria-label="More About Residential Moving Services">
-            More About Residential Moving Services
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-showcase__item service-showcase__item--reverse">
-        <div class="service-showcase__visual">
-          <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/bird-dog-large-truck-capacity.jpg' ); ?>" alt="Bird Dog Moving large capacity truck - Commercial office moving" loading="lazy" width="1920" height="1440">
-        </div>
-        <div class="service-showcase__content">
-          <span class="service-overline">Commercial</span>
-          <h3 class="service-showcase__title">Office Moves</h3>
-          <p class="service-showcase__description">Minimize downtime with our coordinated office moves. We handle everything from cubicles to conference rooms, working around your schedule.</p>
-          <ul class="service-showcase__features">
-            <li>After-hours and weekend moves</li>
-            <li>IT equipment handled with care</li>
-            <li>Modular furniture expertise</li>
-            <li>Minimal business disruption</li>
-          </ul>
-          <a href="<?php echo esc_url(home_url('/services/office-commercial-moving-services')); ?>" class="c-button c-button--secondary" aria-label="Learn More on Efficient Office Moves">
-            Learn More on Efficient Office Moves
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-      </article>
-
-      <article class="service-showcase__item">
-        <div class="service-showcase__visual">
-          <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/moving-equipment-pads-dollies.jpg' ); ?>" alt="Specialty moving equipment" loading="lazy" width="1920" height="1920">
-        </div>
-        <div class="service-showcase__content">
-          <span class="service-overline">Specialty Item Moves</span>
-          <h3 class="service-showcase__title">Junk Removal</h3>
-          <p class="service-showcase__description">Pianos, antiques, restaurant equipment, single-item delivery—if it's heavy, valuable, or tricky, we've moved it before.</p>
-          <ul class="service-showcase__features">
-            <li>Piano &amp; large instrument moving</li>
-            <li>Antique furniture handling</li>
-            <li>Restaurant fixture installation</li>
-            <li>Junk &amp; haul-away services</li>
-          </ul>
-          <a href="<?php echo esc_url(home_url('/services/specialty-moving-services/')); ?>" class="c-button c-button--secondary" aria-label="Explore Our Specialty Moving Services">
-            Explore Our Specialty Moving Services
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- Why Choose Us -->
-<section class="section section--primary why-choose">
-  <div class="l-container">
-    <div class="why-choose__layout">
-      <div class="why-choose__content">
-        <div class="section__eyebrow section__eyebrow--light">Why Bird Dog</div>
-        <h2 class="why-choose__title">Moving Done Right,<br>Every Single Time</h2>
-        <p class="why-choose__lead">We're not just movers—we're your neighbors. Family-owned, locally operated, and obsessed with making your move the smoothest part of your day.</p>
-        
-        <div class="why-grid">
-          <div class="why-item">
-            <div class="why-item__icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <div class="why-item__content">
-              <h3>Licensed &amp; Insured</h3>
-              <p>Full protection from the moment we load to the moment we unload.</p>
-            </div>
-          </div>
-          
-          <div class="why-item">
-            <div class="why-item__icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-            </div>
-            <div class="why-item__content">
-              <h3>Trained Crews</h3>
-              <p>Professional movers who treat your stuff like their own.</p>
-            </div>
-          </div>
-          
-          <div class="why-item">
-            <div class="why-item__icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="3" y1="9" x2="21" y2="9"></line>
-                <line x1="9" y1="21" x2="9" y2="9"></line>
-              </svg>
-            </div>
-            <div class="why-item__content">
-              <h3>Transparent Pricing</h3>
-              <p>Upfront quotes with zero surprise fees or hidden charges.</p>
-            </div>
-          </div>
-          
-          <div class="why-item">
-            <div class="why-item__icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </div>
-            <div class="why-item__content">
-              <h3>On-Time, Every Time</h3>
-              <p>We show up when we say we will—no excuses, no delays.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="why-choose__image">
-        <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/bird-dog-box-truck-classic.jpg' ); ?>" alt="Bird Dog Moving truck" loading="lazy" width="1920" height="1440">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- How It Works -->
-<section class="section section--light how-it-works">
-  <div class="l-container">
-    <header class="section__header section__header--centered">
-      <div class="section__eyebrow">Simple Process</div>
-      <h2 class="section__title">How It Works</h2>
-      <p class="section__lead">Three easy steps to a stress-free move</p>
-    </header>
-    
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-card__number">1</div>
-        <h3 class="step-card__title">Get Your Estimate</h3>
-        <p class="step-card__text">Tell us about your move and get an accurate estimate in minutes—no pressure, no games.</p>
-      </div>
-      
-      <div class="step-card">
-        <div class="step-card__number">2</div>
-        <h3 class="step-card__title">Schedule Your Move</h3>
-        <p class="step-card__text">Pick a day and time that works for you. We'll send a professional crew ready to work.</p>
-      </div>
-      
-      <div class="step-card">
-        <div class="step-card__number">3</div>
-        <h3 class="step-card__title">Relax & Unpack</h3>
-        <p class="step-card__text">We handle the heavy lifting, loading, transport, and unloading. You just point us where things go.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Testimonials -->
-<section id="testimonials" class="section section--surface testimonials-v2">
-  <div class="l-container">
-    <header class="section__header section__header--centered">
-      <div class="section__eyebrow">Reviews</div>
-      <h2 class="section__title">What Our Customers Say</h2>
-      <p class="section__lead">Real reviews from real Oklahoma City neighbors</p>
-    </header>
-    <?php echo do_shortcode('[trustindex no-registration=google]'); ?>
-  </div>
-</section>
-
-<!-- Areas We Serve -->
-<section class="service-areas">
-  <div class="l-container">
-    <div class="service-areas__card">
-      <h2 class="service-areas__title">Where We Work</h2>
-      <p class="service-areas__text">
-        We serve the entire Oklahoma City metro and surrounding areas. If you don’t see your town listed, contact us today and we’ll be happy to help!
-      </p>
-      <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="c-button c-button--dark c-button--large">
-        Contact Us
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Final CTA - Yellow Banner (class toggle: cta--yellow / cta--dark for A/B testing) -->
-<section class="section cta-final cta--yellow">
-  <div class="l-container">
-    <div class="cta-final__content">
-      <h2 class="cta-final__title">Ready to Move Without the Stress?</h2>
-      <p class="cta-final__subtitle">Get your free estimate today and see why 500+ OKC families trusted us this year.</p>
-      <div class="cta-final__actions">
-        <a href="<?php echo esc_url(home_url('/contact/#estimate')); ?>" class="c-button c-button--dark c-button--large">
-          Get My Free Estimate
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-        <a href="tel:+14055354554" class="c-button c-button--ghost-dark c-button--large">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
-          Call (405) 535-4554
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <?php get_footer(); ?>

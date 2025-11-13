@@ -17,7 +17,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<header class="site-header header--stuck hdr-classic" role="banner">
+<header class="site-header header--stuck hdr-classic" role="banner" data-qa="site-header">
     <div class="l-container hdr-grid">
         <div class="hdr-left">
             <button class="nav-toggle hamburger" type="button" aria-controls="drawer" aria-expanded="false">
@@ -56,10 +56,10 @@
         </nav>
 
         <div class="hdr-actions">
-            <a class="btn btn--ghost" href="<?php echo esc_url(BUSINESS_PHONE_LINK); ?>">
+            <a class="btn btn--ghost" href="<?php echo esc_url(BUSINESS_PHONE_LINK); ?>" data-qa="secondary-cta">
                 <span>(405) 535-4554</span>
             </a>
-            <a class="btn btn--accent" href="#estimate"><?php esc_html_e('Get My Free Estimate', 'gp-child-swiftrooter'); ?></a>
+            <a class="btn btn--accent" href="#estimate" data-qa="primary-cta"><?php esc_html_e('Get My Free Estimate', 'gp-child-swiftrooter'); ?></a>
         </div>
     </div>
 </header>
