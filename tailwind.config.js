@@ -140,7 +140,7 @@ module.exports = {
   },
   plugins: [
     // Custom plugin for theme-aware utilities
-    function({ addUtilities, theme }) {
+    function({ addUtilities }) {
       const newUtilities = {
         '.theme-transition': {
           transition: 'background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease'

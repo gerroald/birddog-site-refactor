@@ -194,8 +194,13 @@ document.addEventListener('DOMContentLoaded', function() {
 // Analytics click events
 (function(){
   const fire = (name, params={})=>{
-    try { if (window.gtag) gtag('event', name, params); } catch(e){}
-    try { if (window.fbq) fbq('trackCustom', name, params); } catch(e){}
+    if (typeof window === 'undefined') return;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, params);
+    }
+    if (typeof window.fbq === 'function') {
+      window.fbq('trackCustom', name, params);
+    }
   };
 
   document.addEventListener('click', (event)=>{

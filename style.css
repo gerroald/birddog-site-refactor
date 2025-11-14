@@ -778,35 +778,6 @@
   padding: clamp(3rem, 6vw, 4.5rem) 0;
 }
 
-.svc-faq__list {
-  display: grid;
-  gap: clamp(1rem, 2vw, 1.5rem);
-}
-
-.svc-faq__item summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: #0f172a;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.svc-faq__item summary::-webkit-details-marker {
-  display: none;
-}
-
-.svc-faq__item summary::after {
-  content: '+';
-  font-size: 1.25rem;
-  transition: transform 0.2s ease;
-}
-
-.svc-faq__item[open] summary::after {
-  transform: rotate(45deg);
-}
-
 .svc-final {
   background: var(--color-bg-dark, #0f172a);
   padding: clamp(3rem, 6vw, 4.5rem) 0;
@@ -837,10 +808,6 @@
   gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
-}
-
-.svc-tools__grid {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
 .svc-tool {

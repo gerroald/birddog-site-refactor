@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 /**
  * WCAG Contrast Validation Script for Moving Company Theme System
  * Validates all theme color combinations against WCAG 2.2 AA/AAA standards
@@ -7,7 +8,6 @@
  */
 
 const fs = require('fs');
-const path = require('path');
 
 // Color conversion utilities
 function hexToRgb(hex) {
@@ -196,7 +196,7 @@ function generateContrastReport() {
   report += '- **AA**: 4.5:1 for normal text, 3:1 for large text\n';
   report += '- **AAA**: 7:1 for normal text, 4.5:1 for large text\n\n';
 
-  let overallResults = {
+  const overallResults = {
     total: 0,
     pass: 0,
     fail: 0,

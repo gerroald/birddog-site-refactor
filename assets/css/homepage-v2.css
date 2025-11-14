@@ -823,15 +823,6 @@
   height: 100%;
 }
 
-/* 3) Overlay sits on top, provides contrast even before image shows */
-.hero-v2__overlay{
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(120% 120% at 70% 50%, rgba(15,23,42,0) 0%, rgba(
-/* === SVG HERO FIX ========================================================= */
-
 /* Keeps the hero height steady before SVG renders */
 .hero-v2__media.hero-v2__media--svg {
   position: relative;

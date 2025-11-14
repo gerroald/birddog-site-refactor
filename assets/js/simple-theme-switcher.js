@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 /**
  * Simple Theme Switcher
  * Working theme switcher for 5 color schemes with light/dark mode

@@ -68,7 +68,6 @@
                 e.stopPropagation();
 
                 const parentLi = this.closest('.menu-item-has-children');
-                const submenu = parentLi.querySelector('.sub-menu');
                 const isExpanded = this.getAttribute('aria-expanded') === 'true';
 
                 // Close other open submenus
@@ -89,8 +88,6 @@
         // Scroll Detection (for header shadow)
         // ===================================================================
 
-        let lastScroll = 0;
-
         window.addEventListener('scroll', function() {
             const currentScroll = window.pageYOffset;
 
@@ -100,7 +97,6 @@
                 body.classList.remove('is-scrolled');
             }
 
-            lastScroll = currentScroll;
         });
 
         // ===================================================================
