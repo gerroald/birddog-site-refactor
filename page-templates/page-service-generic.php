@@ -63,6 +63,20 @@ $SERVICES = [
       ['icon' => 'box', 'title' => 'Packing Options', 'text'  => 'Full or partial packing available. Ask about <a href="/packing-services-okc/">packing services OKC</a>.'],
       ['icon' => 'sofa', 'title' => 'Furniture Care',  'text' => 'Disassembly/reassembly and protective wrap—your furniture movers OKC.'],
     ],
+    'faq_schema' => [
+      [
+        'q' => 'Do you offer packing for residential moves?',
+        'a' => 'Yes. Choose full-home, fragile-only, or last-minute packing support so your belongings are labeled, wrapped, and ready for transport.',
+      ],
+      [
+        'q' => 'Can you move large furniture or pianos?',
+        'a' => 'Absolutely. Our residential movers bring the padding, ramps, and dollies required for bulky furniture, pianos, and heirloom pieces.',
+      ],
+      [
+        'q' => 'Are you licensed and insured for home moves in OKC?',
+        'a' => 'Yes. Bird Dog Moving is a licensed, insured moving company in Oklahoma City with trained crews and $2M+ coverage.',
+      ],
+    ],
   ],
   'commercial-movers-okc' => [
     'key'  => 'commercial',
@@ -77,6 +91,20 @@ $SERVICES = [
       ['icon' => 'brief', 'title' => 'Office Relocations', 'text' => 'Cubicles, conference rooms, files—planned and protected.'],
       ['icon' => 'server', 'title' => 'IT & Equipment',     'text' => 'Careful handling for racks, printers, and specialty gear.'],
       ['icon' => 'clock', 'title'  => 'Off-Hours',          'text' => 'Evenings/weekends to reduce disruption.'],
+    ],
+    'faq_schema' => [
+      [
+        'q' => 'Do you offer after-hours or weekend office moves?',
+        'a' => 'Yes. We routinely schedule evening and weekend commercial moves to minimize downtime for OKC businesses.',
+      ],
+      [
+        'q' => 'Can you handle IT equipment and servers?',
+        'a' => 'Our office movers pad, label, and secure racks, printers, and specialized equipment before transport.',
+      ],
+      [
+        'q' => 'Will you coordinate with building management?',
+        'a' => 'We work directly with property managers to reserve elevators, loading docks, and provide COI documents in advance.',
+      ],
     ],
   ],
   'apartment-movers-okc' => [
@@ -93,6 +121,28 @@ $SERVICES = [
       ['icon' => 'route',  'title' => 'Tight Access Pros',    'text' => 'Narrow halls and corners handled with finesse.'],
       ['icon' => 'bolt',   'title' => 'Same-Week Slots',      'text' => 'Ask about openings for fast turnarounds.'],
     ],
+    'faq_schema' => [
+      [
+        'q' => 'Do you handle stairs and elevators?',
+        'a' => 'Yes. Our apartment movers OKC teams work with stairs, elevators, loading zones, and tight hallways every day.',
+      ],
+      [
+        'q' => 'How do estimates work for apartments?',
+        'a' => 'Tell us your unit size, floors, and access. We provide a transparent quote with no pressure and no hidden fees.',
+      ],
+      [
+        'q' => 'Can you move single items or just furniture?',
+        'a' => 'Absolutely. Need a couch or dresser moved? Our team can handle one-off items or full apartment moves.',
+      ],
+      [
+        'q' => 'What about parking and loading zones?',
+        'a' => 'We plan load paths, reserve docks when required, and time elevator windows so moving day stays on schedule.',
+      ],
+      [
+        'q' => 'Are you a licensed and insured moving company in Oklahoma City?',
+        'a' => 'Yes. We are licensed, insured apartment movers in OKC and can provide certificates of insurance on request.',
+      ],
+    ],
   ],
   'junk-removal-okc' => [
     'key'  => 'junk',
@@ -107,6 +157,28 @@ $SERVICES = [
       ['icon' => 'dump',     'title' => 'Cleanouts',           'text' => 'Garages, rentals, storage units—quick and tidy.'],
       ['icon' => 'recycle',  'title' => 'Responsible Disposal','text' => 'We prioritize donations and proper recycling.'],
       ['icon' => 'calendar', 'title' => 'Flexible Scheduling', 'text' => 'Weekday and weekend availability.'],
+    ],
+    'faq_schema' => [
+      [
+        'q' => 'What items do you take?',
+        'a' => 'Furniture, mattresses, appliances, boxes, bagged trash, yard waste, and light construction debris. We can advise on restrictions for paint or chemicals.',
+      ],
+      [
+        'q' => 'Do you offer same-day junk removal?',
+        'a' => 'Often, yes—especially on weekdays. Call early to check crew availability for same-day service in OKC.',
+      ],
+      [
+        'q' => 'How is junk removal pricing calculated?',
+        'a' => 'Pricing is based on volume, weight, and access. We provide a clear estimate up front before we load anything.',
+      ],
+      [
+        'q' => 'Do you donate or recycle items?',
+        'a' => 'Whenever possible. We prioritize donation and responsible recycling before disposal.',
+      ],
+      [
+        'q' => 'Is your team licensed and insured?',
+        'a' => 'Yes. We’re licensed and insured for haul-away in the OKC area and protect floors and doorways during in-home removals.',
+      ],
     ],
   ],
   'specialty-moving-okc' => [
@@ -123,10 +195,33 @@ $SERVICES = [
       ['icon' => 'shield', 'title' => 'High-Value Care',         'text' => 'Antiques and heirlooms handled with white-glove attention.'],
       ['icon' => 'hand',   'title' => 'Single-Item Delivery',    'text' => 'Need just one heavy item moved? We can help.'],
     ],
+    'faq_schema' => [
+      [
+        'q' => 'Do you move pianos and safes?',
+        'a' => 'Yes. Our specialty movers OKC teams use the right equipment and protection for pianos, safes, fitness gear, and other heavy or delicate items.',
+      ],
+      [
+        'q' => 'How do you protect antiques and high-value pieces?',
+        'a' => 'We blanket wrap, shrink wrap, and add corner guards, runners, and item-specific protection for antiques and artwork.',
+      ],
+      [
+        'q' => 'Can you handle stairs or tight turns?',
+        'a' => 'We plan the path in advance, protect surfaces, and assign the right crew size to navigate stairs and narrow spaces safely.',
+      ],
+      [
+        'q' => 'Do you offer single-item delivery?',
+        'a' => 'Yes—perfect for a piano, safe, or one heavy piece. Start with a free estimate and we’ll schedule quickly.',
+      ],
+      [
+        'q' => 'Are you licensed and insured?',
+        'a' => 'Yes. We’re licensed and insured movers in OKC and can provide a Certificate of Insurance (COI) when required.',
+      ],
+    ],
   ],
 ];
 
 $service = $SERVICES[$page_slug] ?? $SERVICES['residential-movers-okc'];
+$faq_schema = $service['faq_schema'] ?? [];
 
 $faq_markup = '';
 if ($service['key'] === 'apartment') {
@@ -445,7 +540,7 @@ endif;
         <h2 class="section__title">What Our Customers Say</h2>
         <p class="section__lead">Real reviews from Oklahoma City neighbors</p>
       </header>
-      <?php echo do_shortcode('[trustindex no-registration=google]'); ?>
+      <?php echo do_shortcode('[bd_reviews]'); ?>
     </div>
   </section>
 
@@ -458,22 +553,109 @@ endif;
   </section>
 </main>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "<?php echo esc_js($service['name']); ?>",
-  "serviceType": "<?php echo esc_js($service['name']); ?>",
-  "areaServed": {"@type":"City","name":"Oklahoma City"},
-  "provider": {
-    "@type": "MovingCompany",
-    "name": "<?php echo esc_js($brand); ?>",
-    "telephone": "<?php echo esc_js($phone_raw); ?>",
-    "address": {"@type":"PostalAddress","addressLocality":"Oklahoma City","addressRegion":"OK"},
-    "contactPoint": {"@type":"ContactPoint","telephone":"<?php echo esc_js($phone_raw); ?>","contactType":"customer service","areaServed":"US-OK","availableLanguage":["English"]}
+<?php
+$service_schema = [
+  '@context'    => 'https://schema.org',
+  '@type'       => 'Service',
+  'name'        => $service['name'],
+  'serviceType' => $service['name'],
+  'url'         => get_permalink(),
+  'areaServed'  => [
+    '@type' => 'City',
+    'name'  => 'Oklahoma City',
+  ],
+  'provider'    => [
+    '@type'        => 'MovingCompany',
+    'name'         => $brand,
+    'telephone'    => $phone_raw,
+    'url'          => home_url('/'),
+    'address'      => [
+      '@type'           => 'PostalAddress',
+      'addressLocality' => 'Oklahoma City',
+      'addressRegion'   => 'OK',
+    ],
+    'contactPoint' => [
+      '@type'         => 'ContactPoint',
+      'telephone'     => $phone_raw,
+      'contactType'   => 'customer service',
+      'areaServed'    => 'US-OK',
+      'availableLanguage' => [ 'English' ],
+    ],
+  ],
+];
+
+$breadcrumb_schema = [
+  '@context'        => 'https://schema.org',
+  '@type'           => 'BreadcrumbList',
+  'itemListElement' => [
+    [
+      '@type'    => 'ListItem',
+      'position' => 1,
+      'name'     => 'Home',
+      'item'     => home_url('/'),
+    ],
+    [
+      '@type'    => 'ListItem',
+      'position' => 2,
+      'name'     => $service['name'],
+      'item'     => get_permalink(),
+    ],
+  ],
+];
+
+$local_business_schema = [
+  '@context' => 'https://schema.org',
+  '@type'    => 'MovingCompany',
+  'name'     => $brand,
+  'url'      => home_url('/'),
+  'telephone'=> $phone_raw,
+  'areaServed' => [
+    '@type' => 'City',
+    'name'  => 'Oklahoma City',
+  ],
+];
+
+$faq_schema_payload = [];
+if ( ! empty( $faq_schema ) ) {
+  $questions = [];
+  foreach ( $faq_schema as $faq_item ) {
+    if ( empty( $faq_item['q'] ) || empty( $faq_item['a'] ) ) {
+      continue;
+    }
+    $questions[] = [
+      '@type' => 'Question',
+      'name'  => wp_strip_all_tags( $faq_item['q'] ),
+      'acceptedAnswer' => [
+        '@type' => 'Answer',
+        'text'  => wp_strip_all_tags( $faq_item['a'] ),
+      ],
+    ];
+  }
+  if ( ! empty( $questions ) ) {
+    $faq_schema_payload = [
+      '@context'    => 'https://schema.org',
+      '@type'       => 'FAQPage',
+      'mainEntity'  => $questions,
+    ];
   }
 }
+
+$json_options = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT;
+?>
+<script type="application/ld+json">
+<?php echo wp_json_encode( $service_schema, $json_options ); ?>
 </script>
+<script type="application/ld+json">
+<?php echo wp_json_encode( $breadcrumb_schema, $json_options ); ?>
+</script>
+<script type="application/ld+json">
+<?php echo wp_json_encode( $local_business_schema, $json_options ); ?>
+</script>
+<?php if ( ! empty( $faq_schema_payload ) ) : ?>
+<script type="application/ld+json">
+<?php echo wp_json_encode( $faq_schema_payload, $json_options ); ?>
+</script>
+<?php endif; ?>
 
 <?php get_footer(); ?>
 

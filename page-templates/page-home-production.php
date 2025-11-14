@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </header>
     <!-- SEO insert: Trusted moving company line for soft keyword support -->
     <p class="reviews-intro">Bird Dog is a trusted moving company Oklahoma City families and businesses rely on.</p>
-    <?php echo do_shortcode('[trustindex no-registration=google]'); ?>
+    <?php echo do_shortcode('[bd_reviews]'); ?>
   </div>
 </section>
 

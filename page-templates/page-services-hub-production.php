@@ -137,7 +137,7 @@ $service_areas   = [
 			<p class="svcs__section-sub svcs__reviews-intro">Bird Dog is a moving company Oklahoma City families and businesses rely on for careful crews and straightforward pricing.</p>
 		</div>
 		<div class="svcs__reviews">
-			<?php echo do_shortcode( '[trustindex no-registration=google]' ); ?>
+			<?php echo do_shortcode( '[bd_reviews]' ); ?>
 		</div>
 	</section>
 

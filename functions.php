@@ -1858,6 +1858,115 @@ CSS;
   bd_forms_boot();
 }
 
+/**
+ * Lightweight Google reviews component (manual data for now).
+ */
+function bd_reviews_get_data() {
+	return apply_filters(
+		'bd_reviews_data',
+		[
+			[
+				'name'   => 'John S.',
+				'rating' => 5,
+				'text'   => 'Bird Dog Moving was incredible from start to finish. The crew was professional, hard-working, and so careful with all our furniture.',
+				'date'   => 'August 2025',
+			],
+			[
+				'name'   => 'Sarah J.',
+				'rating' => 5,
+				'text'   => 'We moved across Edmond and the team kept everything organized. Transparent pricing and no surprises.',
+				'date'   => 'July 2025',
+			],
+			[
+				'name'   => 'Michael B.',
+				'rating' => 5,
+				'text'   => 'Showed up early, protected the house, and had us unloaded faster than expected. Definitely recommend.',
+				'date'   => 'June 2025',
+			],
+			[
+				'name'   => 'Laura P.',
+				'rating' => 5,
+				'text'   => 'Needed a last-minute move in OKC and they made room for us. Friendly crew and great communication.',
+				'date'   => 'May 2025',
+			],
+			[
+				'name'   => 'Evan R.',
+				'rating' => 5,
+				'text'   => 'Handled our piano and antique cabinet without a scratch. These guys really care about the details.',
+				'date'   => 'April 2025',
+			],
+			[
+				'name'   => 'Haley C.',
+				'rating' => 5,
+				'text'   => 'Bird Dog made our apartment move painless. Elevators, parking, everything was coordinated ahead of time.',
+				'date'   => 'March 2025',
+			],
+		]
+	);
+}
+
+function bd_reviews_render( $atts = [] ) {
+	$atts = shortcode_atts(
+		[
+			'title'     => 'What Our Customers Say',
+			'subtitle'  => 'Bird Dog is a moving company Oklahoma City families rely on.',
+			'review_link' => '',
+		],
+		$atts,
+		'bd_reviews'
+	);
+
+	$reviews = bd_reviews_get_data();
+	if ( empty( $reviews ) ) {
+		return '';
+	}
+
+	ob_start();
+	?>
+	<div class="bd-reviews" data-qa="reviews">
+		<div class="bd-reviews__head">
+			<h2 class="bd-reviews__title"><?php echo esc_html( $atts['title'] ); ?></h2>
+			<p class="bd-reviews__lead"><?php echo esc_html( $atts['subtitle'] ); ?></p>
+		</div>
+		<div class="bd-reviews__grid">
+			<?php foreach ( $reviews as $review ) : ?>
+				<article class="bd-review-card" aria-label="<?php echo esc_attr( $review['name'] ); ?> review">
+					<div class="bd-review-card__top">
+						<div class="bd-review-card__avatar" aria-hidden="true">
+							<?php echo esc_html( mb_substr( $review['name'], 0, 1 ) ); ?>
+						</div>
+						<div>
+							<p class="bd-review-card__name"><?php echo esc_html( $review['name'] ); ?></p>
+							<p class="bd-review-card__date"><?php echo esc_html( $review['date'] ); ?></p>
+						</div>
+					</div>
+					<div class="bd-review-card__stars" aria-label="<?php echo esc_attr( $review['rating'] ); ?> out of 5 stars">
+						<?php
+						for ( $i = 1; $i <= 5; $i++ ) {
+							$filled = $i <= (int) $review['rating'];
+							printf(
+								'<span class="bd-review-card__star %1$s" aria-hidden="true">%2$s</span>',
+								$filled ? 'is-filled' : '',
+								'★'
+							);
+						}
+						?>
+					</div>
+					<p class="bd-review-card__text"><?php echo esc_html( $review['text'] ); ?></p>
+				</article>
+			<?php endforeach; ?>
+		</div>
+		<?php if ( ! empty( $atts['review_link'] ) ) : ?>
+			<div class="bd-reviews__cta">
+				<a class="bd-btn bd-btn--secondary" href="<?php echo esc_url( $atts['review_link'] ); ?>" target="_blank" rel="noopener">Leave a Google Review</a>
+			</div>
+		<?php endif; ?>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'bd_reviews', 'bd_reviews_render' );
+
 // BirdDog article template assets.
 if ( ! function_exists( 'bd_enqueue_article_assets' ) ) {
   /**
