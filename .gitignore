@@ -37,3 +37,4 @@ debug.log
 
 # Compiled CSS (if using preprocessors)
 *.css.map
+.nvm/
