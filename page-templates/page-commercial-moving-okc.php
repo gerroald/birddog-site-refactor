@@ -13,20 +13,35 @@ $c_head=$getf('contact_cta_heading','Talk to a Commercial Move Coordinator');
 $c_body=$getf('contact_cta_body','Schedule a walkthrough, get a labeled plan, and move after-hours to avoid downtime.');
 $c_b1=$getf('contact_cta_btn1',$p_l); $c_b1u=$getf('contact_cta_btn1_url',$p_u); $c_b2=$getf('contact_cta_btn2',$s_l); $c_b2u=$getf('contact_cta_btn2_url',$s_u);
 ?>
-<section class="hero-v2 has-vignette has-blend needs-header-offset" <?php if($hero):?>style="background-image:url('<?php echo esc_url($hero);?>');"<?php endif;?>>
-  <div class="hero-v2__overlay"></div>
-  <div class="l-container hero-v2__content">
-    <?php if($kicker):?><p class="hero-kicker">&nbsp;<?php echo $esc($kicker);?></p><?php endif;?>
-    <h1 class="hero-title"><?php echo $esc($service);?> in <?php echo $esc($city);?></h1>
-    <p class="hero-sub"><?php echo $esc("Seamless office relocations across {$city}, {$state} — planned, protected, and on your schedule.");?></p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="<?php echo esc_url($p_u);?>"><?php echo $esc($p_l);?></a>
-      <a class="btn btn-outline" href="<?php echo esc_url($s_u);?>"><?php echo $esc($s_l);?></a>
+<section class="svcs__hero" aria-labelledby="svcs-hero-title">
+  <div class="svcs__hero-inner">
+    <div class="svcs__hero-copy">
+      <h1 id="svcs-hero-title" class="svcs__title"><?php echo $esc($service);?> in <?php echo $esc($city);?></h1>
+      <p class="svcs__kicker"><?php echo $esc("Seamless office relocations across {$city}, {$state} — planned, protected, and on your schedule.");?></p>
+      <div class="svcs__hero-ctas">
+        <a class="bd-btn bd-btn--accent" href="<?php echo esc_url($p_u);?>"><?php echo $esc($p_l);?></a>
+        <a class="bd-btn bd-btn--secondary" href="<?php echo esc_url($s_u);?>"><?php echo $esc($s_l);?></a>
+      </div>
+      <ul class="svcs__chips" role="list">
+        <li>Licensed &amp; Insured</li>
+        <li>Local Crews</li>
+        <li>Transparent Pricing</li>
+      </ul>
+    </div>
+    <div class="svcs__hero-art" aria-hidden="true">
+      <div class="svcs__hero-card">
+        <strong>4.9★</strong>
+        <span>500+ local reviews</span>
+      </div>
+      <div class="svcs__hero-card svcs__hero-card--accent">
+        <strong>Same-Week</strong>
+        <span>openings available</span>
+      </div>
     </div>
   </div>
 </section>
 
-<main id="primary" class="site-main">
+<main id="primary" class="site-main svcs">
   <div class="l-container l-grid l-grid--sidebar">
     <article class="content">
       <section class="section section--intro">

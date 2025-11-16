@@ -14,12 +14,32 @@ get_header();
 	<!-- Backward compatibility anchor -->
 	<div id="quote" style="position:relative;top:-80px;height:0;overflow:hidden" aria-hidden="true"></div>
 
-	<?php if ( get_theme_mod('bd_use_split_hero', true) ) {
-	  get_template_part('partials/hero-split-offer');
-	} else {
-	  // keep legacy include for rollback, if it exists
-	  if ( locate_template('partials/hero-legacy.php') ) get_template_part('partials/hero-legacy');
-	} ?>
+	<!-- Hero Section (matching home page style) -->
+	<section class="bd-hero">
+		<div class="bd-hero__bg"></div>
+
+		<div class="bd-hero__inner">
+			
+			<div class="bd-hero__content">
+				<h1>Contact Bird Dog Moving</h1>
+
+				<h2 class="bd-hero__headline">Get Your Free Estimate<br />From Oklahoma City's<br />Trusted Movers</h2>
+
+				<p class="bd-hero__subhead">
+					Ready to move? Get in touch today. We're here to help make your move simple, stress-free, and affordable.
+				</p>
+
+				<p class="bd-hero__body">
+					Call, text, email, or fill out the form below—we'll respond quickly with a transparent, no-obligation estimate.
+				</p>
+			</div>
+
+			<div class="bd-hero__form">
+				<?php echo do_shortcode('[wpforms id="248"]'); ?>
+			</div>
+
+		</div>
+	</section>
 
 	<!-- Contact Options Grid -->
 	<section class="contact-options-section">

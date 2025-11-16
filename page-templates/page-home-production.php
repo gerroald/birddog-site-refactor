@@ -6,87 +6,32 @@ Template Name: production Homepage
 get_header(); ?>
 
 <!-- Hero Section with Real Truck Background -->
-<section class="hero-v2 hero-v2--disciplined" data-qa="hero">
-  <div class="hero-v2__background">
-    <?php
-    bd_picture([
-      'src_base'      => get_stylesheet_directory_uri() . '/assets/optimized/hero/home-hero', // ADJUST basename
-      'fallback_ext'  => 'png',
-      'alt'           => 'Bird Dog Moving truck and crew in Oklahoma City',
-      'width'         => 1536,
-      'height'        => 864,
-      'class'         => 'hero__media',
-      'sizes'         => '100vw',
-      'loading'       => 'eager',
-      'decoding'      => 'async',
-      'fetchpriority' => 'high',
-    ]);
-    ?>
-    <div class="hero-v2__overlay"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/bird-dog-moving-van-branded.jpg' ); ?>" alt="Bird Dog Moving truck at sunset- Professional residential moving services" loading="lazy" width="1920" height="1440"></div>
-  </div>
-  
-  <div class="l-container hero-v2__container hero-v2__container--single">
-    <div class="hero-v2__content">
-      <div class="hero-v2__badge">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-        </svg>
-        Bird Dog Moving • Oklahoma City
-      </div>
+<section class="bd-hero">
+    <div class="bd-hero__bg"></div>
 
-      <h1 class="hero-v2__title">
-        The <span class="--color-accent">Moving Company</span><br>
-        In Oklahoma City<br>
-        <span class="--color-accent">You Can Count On</span>
-      </h1>
+    <div class="bd-hero__inner">
+        
+        <div class="bd-hero__content">
+            <h1>Bird Dog Moving • Oklahoma City</h1>
 
-      <p class="hero-v2__lead">
-        Hometown Team, Family-Owned • Licensed &amp; Insured • Focused on Keeping Your Move Simple.
-        <span class="hero-v2__seo-line">Your professional movers Oklahoma City families rely on for honest pricing and friendly crews.</span>
-      </p>
+            <h2 class="bd-hero__headline">The Moving Company<br />In Oklahoma City<br />You Can Count On</h2>
 
-      <!-- Quick Estimate Form -->
-      <div class="hero-v2__form">
-        <?php echo do_shortcode('[wpforms id="248" title="false" description="false"]'); ?>
-      </div>
-      
-      <!-- SEO insert: Hero secondary CTA to pricing -->
-      <div class="hero-v2__secondary-cta">
-        <a class="c-button c-button--ghost-dark" href="<?php echo esc_url( home_url('/pricing/') ); ?>">Get Your Moving Estimate</a>
-      </div>
+            <p class="bd-hero__subhead">
+                Hometown Team, Family-Owned • Licensed &amp; Insured • Focused on Keeping Your Move Simple.
+            </p>
 
-      <div class="hero-v2__trust">
-        <div class="trust-stat">
-          <strong>500+</strong>
-          <span>Moves This Year</span>
+            <p class="bd-hero__body">
+                Your professional movers Oklahoma City families rely on for honest pricing and friendly crews.
+            </p>
         </div>
-        <div class="trust-stat">
-          <strong>A+</strong>
-          <span>BBB Rating</span>
+
+        <div class="bd-hero__form">
+            <?php echo do_shortcode('[wpforms id="248"]'); ?>
         </div>
-        <div class="trust-stat">
-          <strong>4.9★</strong>
-          <span>Google Reviews</span>
-        </div>
-      </div>
+
     </div>
-  </div>
- <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const hero = document.querySelector('.hero-v2');
-  const img = hero?.querySelector('.hero-v2__media--svg image');
-
-  if (!img) return;
-
-  const preload = new Image();
-  const src = img.getAttribute('href') || img.getAttribute('xlink:href');
-
-  preload.onload = () => hero.classList.add('hero--ready');
-  preload.src = src;
-});
-</script>
-
 </section>
+
 
 <?php get_template_part( 'template-parts/trust-bar' ); ?>
 
@@ -319,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
 </section>
 
-<!-- SEO insert: FAQ section (adds single localized FAQ + supports FAQPage schema) -->
+<!-- SEO insert: FAQ section (6 FAQs in 2 columns - pure CSS accordions) -->
 <section id="faq" class="section section--surface faq-v2">
   <div class="l-container">
     <header class="section__header section__header--centered">
@@ -328,26 +273,117 @@ document.addEventListener('DOMContentLoaded', () => {
     </header>
     <div class="faq-list">
       <div class="faq-item">
-        <h3 class="faq-q">Do you offer same-day movers in OKC?</h3>
-        <div class="faq-a">Yes—same-day moves are available based on crew availability and schedule openings. <a href="<?php echo esc_url( home_url('/contact/') ); ?>">Contact our team</a> for current options.</div>
+        <details>
+          <summary>
+            <h3 class="faq-q">Do you offer same-day movers in OKC?</h3>
+          </summary>
+          <div class="faq-a">Yes—same-day moves are available based on crew availability and schedule openings. <a href="<?php echo esc_url( home_url('/contact/') ); ?>">Contact our team</a> for current options.</div>
+        </details>
+      </div>
+      
+      <div class="faq-item">
+        <details>
+          <summary>
+            <h3 class="faq-q">How much does a move cost?</h3>
+          </summary>
+          <div class="faq-a">Our pricing is based on the size of your move, distance, and any special services needed. We provide transparent, upfront estimates with no hidden fees. <a href="<?php echo esc_url( home_url('/pricing/') ); ?>">View our pricing</a> or <a href="<?php echo esc_url( home_url('/contact/') ); ?>">get a free estimate</a>.</div>
+        </details>
+      </div>
+      
+      <div class="faq-item">
+        <details>
+          <summary>
+            <h3 class="faq-q">Are you licensed and insured?</h3>
+          </summary>
+          <div class="faq-a">Yes, Bird Dog Moving is fully licensed and insured. We carry comprehensive coverage to protect your belongings from the moment we load to the moment we unload. All of our crew members are background-checked and trained professionals.</div>
+        </details>
+      </div>
+      
+      <div class="faq-item">
+        <details>
+          <summary>
+            <h3 class="faq-q">Do you provide packing services?</h3>
+          </summary>
+          <div class="faq-a">Yes, we offer full packing services including packing materials, careful wrapping of fragile items, and professional packing techniques. We can pack everything or just specific rooms—whatever works best for you. <a href="<?php echo esc_url( home_url('/packing-services-okc/') ); ?>">Learn more about our packing services</a>.</div>
+        </details>
+      </div>
+      
+      <div class="faq-item">
+        <details>
+          <summary>
+            <h3 class="faq-q">What areas do you serve?</h3>
+          </summary>
+          <div class="faq-a">We serve the entire Oklahoma City metro area and surrounding communities, including Edmond, Norman, Moore, Yukon, Mustang, Bethany, Warr Acres, Midwest City, Del City, and beyond. <a href="<?php echo esc_url( home_url('/contact/') ); ?>">Contact us</a> if you don't see your area listed—we'll be happy to help!</div>
+        </details>
+      </div>
+      
+      <div class="faq-item">
+        <details>
+          <summary>
+            <h3 class="faq-q">How far in advance should I book?</h3>
+          </summary>
+          <div class="faq-a">We recommend booking at least 2-3 weeks in advance, especially during peak moving seasons (May through September). However, we often have same-day and next-day availability—<a href="<?php echo esc_url( home_url('/contact/') ); ?>">call us</a> to check current availability.</div>
+        </details>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FAQPage JSON-LD for the new FAQ (safe to keep even if additional FAQs are added) -->
+<!-- FAQPage JSON-LD for SEO -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [{
-    "@type": "Question",
-    "name": "Do you offer same-day movers in OKC?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes—same-day moves are available based on crew availability and schedule openings. Contact our team for current options."
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you offer same-day movers in OKC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes—same-day moves are available based on crew availability and schedule openings. Contact our team for current options."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a move cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our pricing is based on the size of your move, distance, and any special services needed. We provide transparent, upfront estimates with no hidden fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are you licensed and insured?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Bird Dog Moving is fully licensed and insured. We carry comprehensive coverage to protect your belongings from the moment we load to the moment we unload."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide packing services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we offer full packing services including packing materials, careful wrapping of fragile items, and professional packing techniques."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What areas do you serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We serve the entire Oklahoma City metro area and surrounding communities, including Edmond, Norman, Moore, Yukon, Mustang, Bethany, Warr Acres, Midwest City, Del City, and beyond."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How far in advance should I book?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We recommend booking at least 2-3 weeks in advance, especially during peak moving seasons. However, we often have same-day and next-day availability."
+      }
     }
-  }]
+  ]
 }
 </script>
 
@@ -357,8 +393,24 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="service-areas__card">
       <h2 class="service-areas__title">Where We Work</h2>
       <p class="service-areas__text">
-        We serve the entire Oklahoma City metro and surrounding areas. If you don’t see your town listed, contact us today and we’ll be happy to help!
+        We serve the entire Oklahoma City metro and surrounding areas. If you don't see your town listed, contact us today and we'll be happy to help!
       </p>
+      
+      <div class="service-areas__cities">
+        <div class="service-areas__city">Oklahoma City</div>
+        <div class="service-areas__city">Edmond</div>
+        <div class="service-areas__city">Norman</div>
+        <div class="service-areas__city">Moore</div>
+        <div class="service-areas__city">Yukon</div>
+        <div class="service-areas__city">Mustang</div>
+        <div class="service-areas__city">Bethany</div>
+        <div class="service-areas__city">Warr Acres</div>
+        <div class="service-areas__city">Midwest City</div>
+        <div class="service-areas__city">Del City</div>
+        <div class="service-areas__city">Nichols Hills</div>
+        <div class="service-areas__city">The Village</div>
+      </div>
+      
       <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="c-button c-button--dark c-button--large">
         Contact Us
       </a>

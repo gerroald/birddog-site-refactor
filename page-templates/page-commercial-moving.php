@@ -9,76 +9,31 @@
 get_header();
 ?>
 
-<main class="service-page service-page--commercial" id="main-content">
-
-	<!-- Hero Section: Vignette with Office Move -->
-	<section class="hero-v2 hero-commercial" aria-labelledby="hero-title">
-		<div class="hero-v2__background">
-			<!-- CLS-safe hero image with placeholders -->
-			<picture class="hero__media">
-				<!-- WebP placeholders by viewport -->
-				<source type="image/webp"
-				        srcset="https://picsum.photos/768/1024.webp"
-				        media="(max-width: 767px)">
-				<source type="image/webp"
-				        srcset="https://picsum.photos/1536/864.webp"
-				        media="(min-width: 768px)">
-				<img src="https://picsum.photos/1536/864.webp"
-				     alt="Professional office building aerial view"
-				     width="1536" height="864"
-				     loading="eager" fetchpriority="high">
-			</picture>
-			<div class="hero-v2__overlay"></div>
-		</div>
-
-		<div class="l-container hero-v2__container">
-			<div class="hero-v2__content">
-				<div class="hero-v2__badge">
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-						<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-						<line x1="3" y1="9" x2="21" y2="9"></line>
-						<line x1="9" y1="21" x2="9" y2="9"></line>
-					</svg>
-					Commercial Moving • Oklahoma City
+<main class="service-page service-page--commercial svcs" id="main-content">
+	<!-- HERO (matching Services hub structure) -->
+	<section class="svcs__hero" aria-labelledby="svcs-hero-title">
+		<div class="svcs__hero-inner">
+			<div class="svcs__hero-copy">
+				<h1 id="svcs-hero-title" class="svcs__title">Office &amp; Commercial Movers OKC</h1>
+				<p class="svcs__kicker">Coordinated office moves with minimal downtime—trained crews, after-hours options.</p>
+				<div class="svcs__hero-ctas">
+					<a class="bd-btn bd-btn--accent" href="/#quote">Get Free Quote</a>
+					<a class="bd-btn bd-btn--secondary" href="/contact/">Talk to a Coordinator</a>
 				</div>
-
-				<h1 id="hero-title" class="hero-v2__title">
-					Professional <span class="hero-v2__title-accent">Office Relocations</span>
-				</h1>
-
-				<p class="hero-v2__lead">
-					Minimize downtime and maximize efficiency with our commercial moving services. From small offices to entire corporate headquarters—we've got you covered.
-				</p>
-
-				<div class="hero-v2__actions">
-					<a class="c-button c-button--accent c-button--large" href="/contact/#estimate">
-						Get Free Estimate
-						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<line x1="5" y1="12" x2="19" y2="12"></line>
-							<polyline points="12 5 19 12 12 19"></polyline>
-						</svg>
-					</a>
-					<a class="c-button c-button--ghost-light c-button--large" href="tel:+14055354554">
-						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-						</svg>
-						(405) 535-4554
-					</a>
+				<ul class="svcs__chips" role="list">
+					<li>Licensed &amp; Insured</li>
+					<li>Local Crews</li>
+					<li>Transparent Pricing</li>
+				</ul>
+			</div>
+			<div class="svcs__hero-art" aria-hidden="true">
+				<div class="svcs__hero-card">
+					<strong>4.9★</strong>
+					<span>500+ local reviews</span>
 				</div>
-
-				<div class="hero-v2__trust">
-					<div class="trust-stat">
-						<strong>After Hours</strong>
-						<span>Weekend Moves</span>
-					</div>
-					<div class="trust-stat">
-						<strong>IT Safe</strong>
-						<span>Equipment Care</span>
-					</div>
-					<div class="trust-stat">
-						<strong>Minimal</strong>
-						<span>Downtime</span>
-					</div>
+				<div class="svcs__hero-card svcs__hero-card--accent">
+					<strong>Same-Week</strong>
+					<span>openings available</span>
 				</div>
 			</div>
 		</div>

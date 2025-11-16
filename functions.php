@@ -251,6 +251,12 @@ add_action('wp_enqueue_scripts', function () {
   if (file_exists($patch_path)) {
     wp_enqueue_style('patch-p1', $uri . '/assets/css/patch-p1.css', ['homepage-v2'], filemtime($patch_path));
   }
+  
+  // Homepage bug fixes CSS (bug sprint fixes)
+  $bug_fixes_path = "$dir/assets/css/homepage-bug-fixes.css";
+  if (file_exists($bug_fixes_path)) {
+    wp_enqueue_style('homepage-bug-fixes', $uri . '/assets/css/homepage-bug-fixes.css', ['patch-p1', 'homepage-v2'], filemtime($bug_fixes_path));
+  }
 }, 99);
 add_action('wp_head', function () {
   if (is_front_page() || is_page(array('oklahoma-city-movers','services'))) {

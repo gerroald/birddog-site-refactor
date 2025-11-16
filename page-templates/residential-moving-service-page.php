@@ -4,25 +4,32 @@ Template Name: Residential Movers OKC (Updated)
 */
 get_header();
 ?>
-<main id="main" class="site-main" role="main">
-
-  <!-- 1) HERO (conversion-first) -->
-  <section class="hero hero--two-col hero--watermark section--light">
-    <div class="l-container">
-      <div class="hero__text">
-        <h1>Junk Removal Services in Oklahoma City</h1>
-        <p>Got junk? Of course you do. Whether it’s an ancient sofa that’s seen better days, a mountain of boxes from your recent move, or just years of accumulated stuff, it has to go. But who wants to spend their weekend hauling it all to the dump? At BirdDog Moving, we believe you have better things to do. Let us handle the heavy lifting and disposal, so you can get back to enjoying your clean, clutter-free space.</p>
-        <p>Ready to make your junk disappear?</p>
-
-        <div class="hero__cta" style="display:flex;gap:var(--space-md);flex-wrap:wrap;">
-          <!-- inner text EXACTLY as provided (with brackets) -->
-          <a href="/contact/" class="c-button c-button--primary">[Get My Free Junk Removal Quote]</a>
-          <a href="tel:+14055550123" class="c-button c-button--secondary">[Call or Text Us Now: (405) 555-0123]</a>
+<main id="main" class="site-main svcs" role="main">
+  <!-- HERO (matching Services hub structure) -->
+  <section class="svcs__hero" aria-labelledby="svcs-hero-title">
+    <div class="svcs__hero-inner">
+      <div class="svcs__hero-copy">
+        <h1 id="svcs-hero-title" class="svcs__title">Residential Movers OKC</h1>
+        <p class="svcs__kicker">Local, licensed &amp; insured—professional movers OKC families trust for a stress-free home move.</p>
+        <div class="svcs__hero-ctas">
+          <a class="bd-btn bd-btn--accent" href="/#quote">Get Free Quote</a>
+          <a class="bd-btn bd-btn--secondary" href="/contact/">Talk to a Coordinator</a>
         </div>
+        <ul class="svcs__chips" role="list">
+          <li>Licensed &amp; Insured</li>
+          <li>Local Crews</li>
+          <li>Transparent Pricing</li>
+        </ul>
       </div>
-      <div class="hero__aside">
-        <!-- optional illustration; keep structure-only, safe for CLS -->
-        <img src="/assets/hero-residential.jpg" alt="Residential service in Oklahoma City" loading="lazy" width="640" height="480">
+      <div class="svcs__hero-art" aria-hidden="true">
+        <div class="svcs__hero-card">
+          <strong>4.9★</strong>
+          <span>500+ local reviews</span>
+        </div>
+        <div class="svcs__hero-card svcs__hero-card--accent">
+          <strong>Same-Week</strong>
+          <span>openings available</span>
+        </div>
       </div>
     </div>
   </section>
