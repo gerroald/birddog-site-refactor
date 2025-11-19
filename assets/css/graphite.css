@@ -17,6 +17,8 @@ body.theme--graphite{
   --band: #1E232B;         /* graphite band */
   --band-ink: #F7F8FA;
   --rule: var(--color-border);
+  --bd-max-width: min(1120px, 92vw);
+  --bd-section-pad-x: clamp(var(--space-md), 3vw, var(--space-xl));
 }
 
 /* 2) Base color usage */
@@ -43,10 +45,6 @@ body.theme--graphite small{
 }
 
 /* 3) Sections & layout */
-html.theme--graphite .l-container,
-body.theme--graphite .l-container{
-  max-width:1120px; margin-inline:auto; padding-inline:var(--space-md);
-}
 html.theme--graphite .section,
 body.theme--graphite .section{
   padding-block:var(--space-2xl);

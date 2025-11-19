@@ -20,15 +20,6 @@
 <header class="site-header header--stuck hdr-classic" role="banner" data-qa="site-header">
     <div class="l-container hdr-grid">
         <div class="hdr-left">
-            <button class="nav-toggle hamburger" type="button" aria-controls="drawer" aria-expanded="false">
-                <span class="sr-only"><?php esc_html_e('Toggle navigation', 'gp-child-swiftrooter'); ?></span>
-                <span class="nav-toggle__bar"></span>
-                <span class="nav-toggle__bar"></span>
-                <span class="nav-toggle__bar"></span>
-            </button>
-
-            <a class="book-now-chip" href="#estimate" aria-hidden="true" tabindex="-1">Book&nbsp;Now</a>
-
             <a class="hdr-logo" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php bloginfo('name'); ?> - Home">
                 <picture>
                     <source media="(max-width: 768px)" srcset="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/logo-icon-white.png' ); ?>">
@@ -39,6 +30,15 @@
                         height="36"/>
                 </picture>
             </a>
+
+            <a class="book-now-chip" href="<?php echo esc_url(home_url('/contact/')); ?>" aria-hidden="true" tabindex="-1">Book&nbsp;Now</a>
+
+            <button class="nav-toggle hamburger" type="button" aria-controls="drawer" aria-expanded="false">
+                <span class="sr-only"><?php esc_html_e('Toggle navigation', 'gp-child-swiftrooter'); ?></span>
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+            </button>
         </div>
 
         <nav class="hdr-nav" aria-label="<?php esc_attr_e('Primary', 'gp-child-swiftrooter'); ?>">
@@ -51,6 +51,8 @@
                     'depth'          => 2,
                     'fallback_cb'    => false,
                 ]);
+            } else {
+              echo '<ul class="hdr-nav__list"><li><a href="' . esc_url( home_url('/pricing/') ) . '">' . esc_html__( 'Pricing', 'gp-child-swiftrooter' ) . '</a></li></ul>';
             }
             ?>
         </nav>
@@ -59,7 +61,7 @@
             <a class="btn btn--ghost" href="<?php echo esc_url(BUSINESS_PHONE_LINK); ?>" data-qa="secondary-cta">
                 <span>(405) 535-4554</span>
             </a>
-            <a class="btn btn--accent" href="#estimate" data-qa="primary-cta"><?php esc_html_e('Get My Free Estimate', 'gp-child-swiftrooter'); ?></a>
+            <a class="btn btn--accent" href="<?php echo esc_url(home_url('/contact/')); ?>" data-qa="primary-cta"><?php esc_html_e('Get My Free Estimate', 'gp-child-swiftrooter'); ?></a>
         </div>
     </div>
 </header>

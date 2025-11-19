@@ -385,38 +385,303 @@ add_shortcode('bd_callbar', function () {
   </div>';
 });
 
-add_shortcode('bd_fab', function () {
-  ob_start(); ?>
-  <div class="fab-panel-mobile clean-mode" role="region" aria-label="Quick actions">
-    <button class="fab-toggle btn-pulse" aria-expanded="false" aria-controls="fab-panel">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span class="sr-only">Open quick actions</span>
-    </button>
-    <div class="fab-panel" id="fab-panel">
-      <a class="fab-link" href="tel:4055354554">Call Now</a>
-      <a class="fab-link" href="sms:+14055354554">Text Us</a>
-      <a class="fab-link" href="<?php echo esc_url(home_url('/contact/#estimate')); ?>">Get Free Estimate</a>
-      <a class="fab-link" href="mailto:birddogmoving@gmail.com">Email</a>
-    </div>
-  </div>
-  <?php return ob_get_clean();
-});
-
 /* Auto-inject sticky bars without GP Premium */
 add_action('wp_body_open', function () { echo do_shortcode('[bd_callbar]'); });
-add_action('wp_footer', function () { echo do_shortcode('[bd_fab]'); }, 99);
 
-/* Enqueue FAB assets */
-add_action('wp_enqueue_scripts', function () {
-  $dir = get_stylesheet_directory();
-  $uri = get_stylesheet_directory_uri();
-  if (file_exists("$dir/assets/css/modern-chik-fab.css")) {
-    wp_enqueue_style('bd-fab', $uri . '/assets/css/modern-chik-fab.css', [], filemtime("$dir/assets/css/modern-chik-fab.css"));
+// Ensure moving cost estimator session cookie is set before output.
+add_action('init', function () {
+  if (!empty($_COOKIE['mce_session_id']) || headers_sent()) {
+    return;
   }
-  if (file_exists("$dir/assets/js/modern-chik-fab.js")) {
-    wp_enqueue_script('bd-fab', $uri . '/assets/js/modern-chik-fab.js', [], filemtime("$dir/assets/js/modern-chik-fab.js"), true);
-  }
+
+  $cookie_path   = defined('COOKIEPATH') ? COOKIEPATH : '/';
+  $cookie_domain = defined('COOKIE_DOMAIN') ? COOKIE_DOMAIN : '';
+  $session_id    = 'sess-' . wp_generate_uuid4();
+
+  setcookie('mce_session_id', $session_id, time() + (30 * DAY_IN_SECONDS), $cookie_path, $cookie_domain);
 });
+
+/**
+
+/**
+ * Quick hero form shortcode for simple lead capture
+ */
+add_shortcode('bd_quick_form', function ($atts) {
+  $defaults = [
+    'title'       => 'Quick Move Check',
+    'subtitle'    => 'Share a few details and we will send options right away.',
+    'button_text' => 'Start My Quote',
+  ];
+  $a = shortcode_atts($defaults, $atts);
+  $form_id = 'bd-quick-form-' . wp_generate_uuid4();
+  $distance_id = $form_id . '-distance';
+  $rooms_id = $form_id . '-rooms';
+  $movers_id = $form_id . '-movers';
+  $ajax_url = esc_url(admin_url('admin-ajax.php'));
+
+  ob_start(); ?>
+  <form class="bd-quick-form" id="<?php echo esc_attr($form_id); ?>" novalidate>
+    <div class="bd-quick-form__header">
+      <h3><?php echo esc_html($a['title']); ?></h3>
+      <?php if (!empty($a['subtitle'])): ?>
+        <p><?php echo esc_html($a['subtitle']); ?></p>
+      <?php endif; ?>
+    </div>
+
+    <div class="bd-quick-form__fields">
+      <div class="bd-quick-form__field">
+        <label for="<?php echo esc_attr($distance_id); ?>">Distance (miles)</label>
+        <input type="number"
+               name="distance"
+               id="<?php echo esc_attr($distance_id); ?>"
+               min="1"
+               max="5000"
+               step="1"
+               placeholder="e.g. 25"
+               required>
+      </div>
+
+      <div class="bd-quick-form__field">
+        <label for="<?php echo esc_attr($rooms_id); ?>">Rooms to be moved</label>
+        <select name="rooms" id="<?php echo esc_attr($rooms_id); ?>" required>
+          <option value="studio">Studio / Efficiency</option>
+          <option value="1">1 room</option>
+          <option value="2" selected>2 rooms</option>
+          <option value="3">3 rooms</option>
+          <option value="4plus">4+ rooms</option>
+        </select>
+      </div>
+
+      <div class="bd-quick-form__field">
+        <label for="<?php echo esc_attr($movers_id); ?>">Movers needed</label>
+        <select name="movers" id="<?php echo esc_attr($movers_id); ?>" required>
+          <?php for ($i = 2; $i <= 6; $i++): ?>
+            <option value="<?php echo esc_attr($i); ?>"><?php echo esc_html($i); ?> movers</option>
+          <?php endfor; ?>
+        </select>
+      </div>
+    </div>
+
+    <?php wp_nonce_field('bd_quick_form', 'bd_quick_nonce'); ?>
+
+    <div class="bd-quick-form__actions">
+      <button type="submit" class="c-button c-button--primary bd-quick-form__submit">
+        <?php echo esc_html($a['button_text']); ?>
+      </button>
+      <p class="bd-quick-form__status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+  <script>
+    (function () {
+      const form = document.getElementById('<?php echo esc_js($form_id); ?>');
+      if (!form || form.dataset.bound === 'true') return;
+      form.dataset.bound = 'true';
+      const statusEl = form.querySelector('.bd-quick-form__status');
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const formData = new FormData(form);
+        formData.append('action', 'bd_submit_quick_form');
+        statusEl.textContent = 'Sending...';
+        form.classList.add('is-loading');
+
+        fetch('<?php echo $ajax_url; ?>', {
+          method: 'POST',
+          credentials: 'same-origin',
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            statusEl.textContent = data.data.message;
+            form.reset();
+          } else {
+            statusEl.textContent = (data.data && data.data.message) ? data.data.message : 'Unable to send right now. Please call us.';
+          }
+        })
+        .catch(() => {
+          statusEl.textContent = 'Network error. Please call (405) 535-4554.';
+        })
+        .finally(() => {
+          form.classList.remove('is-loading');
+        });
+      });
+    })();
+  </script>
+  <?php
+  return ob_get_clean();
+});
+
+add_shortcode('bd_hero_move_form', function ($atts) {
+  $defaults = [
+    'title'       => 'Book My Move',
+    'subtitle'    => 'Tell us about your move and we’ll reply with options right away.',
+    'button_text' => 'Send My Details',
+  ];
+  $a = shortcode_atts($defaults, $atts);
+
+  $fields = [
+    'name'    => '',
+    'email'   => '',
+    'phone'   => '',
+    'details' => '',
+  ];
+  $errors  = [];
+  $success = false;
+
+  if (!empty($_POST['bd_hero_move_form'])) {
+    if (!isset($_POST['bd_hero_move_form_nonce']) || !wp_verify_nonce($_POST['bd_hero_move_form_nonce'], 'bd_hero_move_form')) {
+      $errors[] = 'Something went wrong. Please refresh and try again.';
+    } else {
+      foreach ($fields as $key => $value) {
+        $input = $_POST['bdhm_' . $key] ?? '';
+        $fields[$key] = $key === 'details'
+          ? sanitize_textarea_field(wp_unslash($input))
+          : sanitize_text_field(wp_unslash($input));
+      }
+
+      if ($fields['name'] === '') {
+        $errors[] = 'Please enter your name.';
+      }
+      if ($fields['email'] === '' || !is_email($fields['email'])) {
+        $errors[] = 'Please provide a valid email address.';
+      }
+      if ($fields['phone'] === '') {
+        $errors[] = 'Please provide a phone number.';
+      }
+
+      if (!$errors) {
+        $subject = 'New Move Inquiry from Homepage Hero';
+        $body = implode("\n", [
+          'New moving request received from the homepage hero form:',
+          '',
+          'Name: ' . $fields['name'],
+          'Email: ' . $fields['email'],
+          'Phone: ' . $fields['phone'],
+          'Details: ' . $fields['details'],
+          '',
+          'Submitted from: ' . home_url($_SERVER['REQUEST_URI'] ?? '/'),
+        ]);
+        $headers = ['Content-Type: text/plain; charset=UTF-8'];
+        if ($fields['email']) {
+          $headers[] = 'Reply-To: ' . $fields['name'] . ' <' . $fields['email'] . '>';
+        }
+        $recipients = ['birddogdelivery@gmail.com', 'locallyknownseo@gmail.com'];
+        if (wp_mail($recipients, $subject, $body, $headers)) {
+          $success = true;
+          foreach ($fields as $key => $value) {
+            $fields[$key] = '';
+          }
+        } else {
+          $errors[] = 'We could not send your message. Please call us directly.';
+        }
+      }
+    }
+  }
+
+  $status_text = '';
+  if ($success) {
+    $status_text = 'Thanks! We received your request and will reach out shortly.';
+  } elseif ($errors) {
+    $status_text = implode(' ', $errors);
+  }
+
+  $form_id = 'bd-hero-form-' . wp_generate_uuid4();
+  $ids = [
+    'name'    => $form_id . '-name',
+    'email'   => $form_id . '-email',
+    'phone'   => $form_id . '-phone',
+    'details' => $form_id . '-details',
+  ];
+
+  ob_start(); ?>
+  <form class="bd-quick-form bd-hero-move-form" method="post" novalidate>
+    <div class="bd-quick-form__header">
+      <h3><?php echo esc_html($a['title']); ?></h3>
+      <?php if (!empty($a['subtitle'])): ?>
+        <p><?php echo esc_html($a['subtitle']); ?></p>
+      <?php endif; ?>
+    </div>
+
+    <div class="bd-quick-form__fields">
+      <div class="bd-quick-form__field">
+        <label for="<?php echo esc_attr($ids['name']); ?>">Name*</label>
+        <input type="text" id="<?php echo esc_attr($ids['name']); ?>" name="bdhm_name" value="<?php echo esc_attr($fields['name']); ?>" required>
+      </div>
+      <div class="bd-quick-form__field">
+        <label for="<?php echo esc_attr($ids['email']); ?>">Email*</label>
+        <input type="email" id="<?php echo esc_attr($ids['email']); ?>" name="bdhm_email" value="<?php echo esc_attr($fields['email']); ?>" required>
+      </div>
+      <div class="bd-quick-form__field">
+        <label for="<?php echo esc_attr($ids['phone']); ?>">Phone*</label>
+        <input type="tel" id="<?php echo esc_attr($ids['phone']); ?>" name="bdhm_phone" value="<?php echo esc_attr($fields['phone']); ?>" required>
+      </div>
+      <div class="bd-quick-form__field">
+        <label for="<?php echo esc_attr($ids['details']); ?>">Details</label>
+        <textarea id="<?php echo esc_attr($ids['details']); ?>" name="bdhm_details" rows="3" placeholder="Tell us about rooms, stairs, or special items…"><?php echo esc_textarea($fields['details']); ?></textarea>
+      </div>
+    </div>
+
+    <div class="bd-quick-form__actions">
+      <button type="submit" class="c-button c-button--primary bd-quick-form__submit">
+        <?php echo esc_html($a['button_text']); ?>
+      </button>
+      <p class="bd-quick-form__status" role="status" aria-live="polite"><?php echo esc_html($status_text); ?></p>
+    </div>
+    <input type="hidden" name="bd_hero_move_form" value="1">
+    <?php wp_nonce_field('bd_hero_move_form', 'bd_hero_move_form_nonce'); ?>
+  </form>
+  <?php
+  return ob_get_clean();
+});
+
+function bd_submit_quick_form() {
+  if (!isset($_POST['bd_quick_nonce']) || !wp_verify_nonce($_POST['bd_quick_nonce'], 'bd_quick_form')) {
+    wp_send_json_error(['message' => 'Invalid request.'], 400);
+  }
+
+  $distance = isset($_POST['distance']) ? floatval($_POST['distance']) : 0;
+  $rooms    = sanitize_text_field($_POST['rooms'] ?? '');
+  $movers   = isset($_POST['movers']) ? intval($_POST['movers']) : 0;
+
+  $room_labels = [
+    'studio' => 'Studio / Efficiency',
+    '1'      => '1 room',
+    '2'      => '2 rooms',
+    '3'      => '3 rooms',
+    '4plus'  => '4+ rooms',
+  ];
+
+  if ($distance <= 0 || $distance > 5000 || !isset($room_labels[$rooms]) || $movers < 1 || $movers > 12) {
+    wp_send_json_error(['message' => 'Please provide valid move details.'], 400);
+  }
+
+  $distance_label = number_format_i18n($distance, 0);
+  $subject = sprintf('Bird Dog quick move lead – %s, %s miles', $room_labels[$rooms], $distance_label);
+
+  $message_lines = [
+    "New quick-form submission from the homepage hero:",
+    "• Distance: {$distance_label} miles",
+    "• Rooms to be moved: {$room_labels[$rooms]}",
+    "• Movers needed: {$movers}",
+    "",
+    "This alert was sent to birddogdelivery@gmail.com and gerroald.barron@gmail.com.",
+    "Reply-to is not set because no contact info is collected. Call or text the lead back per CRM workflow."
+  ];
+
+  $recipients = ['birddogdelivery@gmail.com', 'gerroald.barron@gmail.com'];
+  $headers = ['Content-Type: text/plain; charset=UTF-8'];
+
+  $sent = wp_mail($recipients, $subject, implode("\n", $message_lines), $headers);
+
+  if (!$sent) {
+    wp_send_json_error(['message' => 'Could not send email. Please call support.'], 500);
+  }
+
+  wp_send_json_success(['message' => 'Thanks! We\'ll follow up with options shortly.']);
+}
+add_action('wp_ajax_bd_submit_quick_form', 'bd_submit_quick_form');
+add_action('wp_ajax_nopriv_bd_submit_quick_form', 'bd_submit_quick_form');
 /**
  * BDM autoloader: patterns, blocks, and block styles
  * Place in your child theme (e.g., /gp-child-swiftrooter/gp-child-swiftrooter.php)
@@ -2005,5 +2270,10 @@ if ( ! function_exists( 'bd_enqueue_article_assets' ) ) {
     }
   }
   add_action( 'wp_enqueue_scripts', 'bd_enqueue_article_assets' );
+  add_filter('script_loader_tag', function($tag, $handle) {
+    if (strpos($handle, 'contact-form') !== false) {
+        return str_replace(' src', ' defer src', $tag);
+    }
+    return $tag;
+}, 10, 2);
 }
-

@@ -20,8 +20,8 @@ a.bd-btn, .btn, .btn--accent, .btn.btn--accent{
   min-height:44px;padding:.65rem 1rem;border-radius:10px;text-decoration:none;
   border:1px solid rgba(255,255,255,.2)
 }
-a.bd-btn--accent, .btn--accent{background:var(--bd-accent);color:#041014;border-color:transparent}
-a.bd-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+a.bd-btn--accent, .btn--accent{background:#f7c948;color:#0b1d3a;border-color:transparent}
+a.bd-btn--secondary{background:transparent;color:#0d9488;border-color:rgba(13,148,136,.85)}
 
 /* Hero shell (no CLS) */
 .svc__hero{position:relative;min-height:clamp(320px,60vh,720px);overflow:hidden;background:#0e1328;color:#fff}

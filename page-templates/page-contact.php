@@ -16,7 +16,7 @@ get_header();
 
 	<!-- Hero Section (matching home page style) -->
 	<section class="bd-hero">
-		<div class="bd-hero__bg"></div>
+		<div class="bd-hero__bg"><div class="hero-v3__media" style="background-image:url('<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/bird-dog-moving-van-branded.jpg' ); ?>');"></div></div>
 
 		<div class="bd-hero__inner">
 			
@@ -156,15 +156,18 @@ get_header();
 		</div>
 	</section>
 
-<h3 class="services-preview__card-title">Junk Removal Services</h3>
-                <ul class="services-preview__features">
-                    <li>Professional packing, labeling, and staging</li>
-                    <li>Safe handling for pianos, safes, and oversized items</li>
-                    <li>Optional haul-away for packing debris</li>
-                </ul>
-                <p>Need extra care for fragile pieces or a last-minute pack-out? Our trained crews prep, protect, and deliver so every item arrives exactly where it belongs.</p>
-                <a href="<?php echo esc_url(home_url('/services/packing-services/')); ?>" class="c-button c-button--ghost services-preview__link">Learn more</a>
-            </div>
+	<section class="contact-junk-preview" aria-labelledby="contact-junk-title">
+		<div class="l-container">
+			<h3 id="contact-junk-title" class="services-preview__card-title">Junk Removal Services</h3>
+			<ul class="services-preview__features">
+				<li>Professional packing, labeling, and staging</li>
+				<li>Safe handling for pianos, safes, and oversized items</li>
+				<li>Optional haul-away for packing debris</li>
+			</ul>
+			<p>Need extra care for fragile pieces or a last-minute pack-out? Our trained crews prep, protect, and deliver so every item arrives exactly where it belongs.</p>
+			<a href="<?php echo esc_url(home_url('/services/packing-services/')); ?>" class="c-button c-button--ghost services-preview__link">Learn more</a>
+		</div>
+	</section>
 
 	<!-- FAQ Section -->
 	<section class="contact-faq">

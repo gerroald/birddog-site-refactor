@@ -12,10 +12,7 @@
 .service-page {
   background: var(--color-bg);
   color: var(--color-text);
-}
-
-.service-page .l-container {
-  max-width: 1180px;
+  --bd-max-width: min(1180px, 92vw);
 }
 
 /* Service section spacing */

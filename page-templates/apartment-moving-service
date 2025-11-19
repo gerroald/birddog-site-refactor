@@ -1,0 +1,171 @@
+<?php
+/**
+ * Template Name: YOOOOO OOOO Apartment Moving Service
+ *
+ * Unified service layout used for residential and commercial pages.
+ *
+ * @package gp-child-swiftrooter
+ */
+
+get_header();
+
+$content = array(
+	'hero' => array(
+		'title'       => 'Apartment Movers OKC: Stress-Free Moving',
+		'eyebrow'     => 'Local • Licensed • Full-Service',
+		'lead'        => "Moving into a new apartment should be exciting. You’re picturing where the couch will go, not how you’ll get it up three flights of stairs. At Bird Dog Moving, we get it. Moving day in an apartment comes with its own set of puzzles: narrow hallways, tricky elevators, and building rules. Our job is simple—to solve those puzzles for you. As your local movers in Oklahoma City, we make apartment moving easy, so you can focus on getting settled.
+
+We’re the guys who show up on time, ready to work, and treat your move like it's our own. From the high-rises in Midtown to walk-ups in Norman, our friendly, professional team has the know-how to get it done right.",
+		'primary_cta' => array(
+			'label' => 'Get Your Free Quote Today',
+			'url'   => '/contact/#estimate',
+		),
+		'secondary_cta' => array(
+			'label' => 'Call (405) 535-4554',
+			'url'   => 'tel:+14055354554',
+		),
+		'chips'       => array(
+			'Apartment & Condo Moving Specialists',
+			'Licensed & Insured Crews',
+			'Local Expertise Across OKC',
+		),
+		'image' => array(),
+	),
+
+	// WHY CHOOSE
+	'benefits_heading' => 'Why Choose Bird Dog for Your Apartment Move?',
+	'benefits_lead'    => "Moving into an apartment isn’t the same as moving into a house. It requires a different kind of strategy and expertise. That’s where we shine. We’re not just a moving company in Oklahoma City; we’re specialists in navigating the unique challenges of apartment moves.",
+	'benefits'         => array(
+		array(
+			'title' => 'We Know the Angles',
+			'desc'  => 'Tight corners, narrow stairwells, and compact elevators are our bread and butter. We’ve mastered the art of pivoting a sofa and maneuvering a king-size mattress through spaces that seem impossible. We measure twice and move once, saving you time and preventing scuffs on your walls and furniture.',
+		),
+		array(
+			'title' => 'We Handle the Rules',
+			'desc'  => 'Many OKC apartment buildings have strict rules about move-in times, freight elevator reservations, and loading dock access. We coordinate directly with your building management to make sure everything is scheduled and handled correctly, so you don’t have to worry about a thing.',
+		),
+		array(
+			'title' => 'Your Belongings are Protected',
+			'desc'  => 'As a fully licensed and insured moving company, we treat your things with the care they deserve. Our team uses professional-grade moving blankets, padding, and stretch wrap to protect your furniture from dings and scratches, ensuring everything arrives at your new home in the same condition it left the old one.',
+		),
+		array(
+			'title' => 'Hard-Working, Local Crew',
+			'desc'  => 'We’re proud to be an Oklahoma business. Our team is built on hustle and follow-through. We show up ready to work and don’t quit until the job is done. When you hire Bird Dog, you’re hiring dependable neighbors who care about making your move a success.',
+		),
+	),
+
+	// WHAT'S INCLUDED
+	'service_details_heading' => 'What’s Included in Our Apartment Moving Services?',
+	'service_details_lead'    => 'We offer everything you need to make your apartment move smooth and efficient. You can pick and choose the services that are right for you.',
+	'service_details'         => array(
+		array(
+			'title'  => 'Expert Loading & Unloading',
+			'points' => array(
+				'Our team safely moves your items, maximizing space in the truck and ensuring a secure ride.',
+			),
+		),
+		array(
+			'title'  => 'Furniture Protection',
+			'points' => array(
+				'We wrap and pad all furniture to prevent scratches and damage during the move.',
+			),
+		),
+		array(
+			'title'  => 'Furniture Disassembly & Reassembly',
+			'points' => array(
+				'We can take apart large items like bed frames and dining tables and put them back together in your new home.',
+			),
+		),
+		array(
+			'title'  => 'Packing & Unpacking Services',
+			'points' => array(
+				'Choose from full, partial, or fragile-only packing to save you time and hassle.',
+			),
+		),
+		array(
+			'title'  => 'Elevator & Building Coordination',
+			'points' => array(
+				'We handle the logistics of reserving and using freight elevators and loading docks.',
+			),
+		),
+		array(
+			'title'  => 'Floor & Wall Protection',
+			'points' => array(
+				'We use floor runners and padding to protect your old and new apartments from scuffs and dirt.',
+			),
+		),
+	),
+
+	// TOOLS (NO COPY PROVIDED – LEFT EMPTY)
+	'tools_heading' => '',
+	'tools_lead'    => '',
+	'tools'         => array(),
+
+	// PROCESS
+	'process_heading' => 'How Our Apartment Moving Process Works',
+	'process_lead'    => 'We believe a great move starts with a great plan. We’ve refined our process to be as straightforward and stress-free as possible. Here’s what you can expect when you move with us.',
+	'process'         => array(
+		array(
+			'step'  => '01',
+			'title' => 'Step 1: Get Your Free Estimate',
+			'desc'  => 'It all starts with a conversation. Reach out to us online or by phone for a free, no-obligation quote. We’ll ask a few simple questions about your move—like the size of your apartment and where you’re headed—to give you a clear and honest estimate. No surprises, no hidden fees.',
+		),
+		array(
+			'step'  => '02',
+			'title' => 'Step 2: We Create a Custom Move Plan',
+			'desc'  => 'Once you’re ready to book, we’ll work with you to create a moving plan tailored to your needs. We’ll confirm the details, schedule your move date, and handle any necessary logistics with your apartment building. We keep you in the loop every step of the way.',
+		),
+		array(
+			'step'  => '03',
+			'title' => 'Step 3: Professional Packing (If You Need It)',
+			'desc'  => 'Don’t want to live surrounded by boxes for weeks? We can help. Our team can pack your entire apartment, just the kitchen, or only your fragile items. We use high-quality materials and proven techniques to make sure everything is secure for transit.',
+		),
+		array(
+			'step'  => '04',
+			'title' => 'Step 4: Moving Day Done Right',
+			'desc'  => 'On moving day, our friendly crew will arrive on time with the right equipment. We’ll carefully load your belongings onto the truck, transport them to your new apartment, and unload everything into the correct rooms. We do the heavy lifting so you don’t have to.',
+		),
+	),
+
+	// AUTHORITY (NO COPY PROVIDED – LEFT EMPTY)
+	'autority_heading'  => '',
+	'autority_lead'     => '',
+	'autority_sections' => array(),
+
+	// TESTIMONIALS
+	'testimonials_heading' => 'What Our Neighbors Are Saying',
+	'testimonials_lead'    => "We’re proud of the work we do, but don’t just take our word for it. Here’s what some of our happy customers in the Oklahoma City area have to say.",
+	'testimonials'         => array(
+		array(
+			'quote'  => "\"Bird Dog made our move from a third-floor apartment completely stress-free. The crew was professional, fast, and incredibly careful with our things. I can't recommend them enough!\" – Jessica M., Nichols Hills",
+			'author' => '',
+		),
+		array(
+			'quote'  => "\"I was worried about my oversized couch fitting into my new place in Midtown, but the Bird Dog team handled it like pros. They were friendly, efficient, and finished ahead of schedule. A+ service!\" – David R., Midtown OKC",
+			'author' => '',
+		),
+		array(
+			'quote'  => "\"As a student moving to Norman, I needed movers who were reliable and affordable. Bird Dog was both. They made the whole process easy from start to finish. I’ll definitely be calling them for my next move.\" – Emily S., Norman",
+			'author' => '',
+		),
+	),
+
+	// FAQS (NO COPY PROVIDED – LEFT EMPTY)
+	'faqs_heading' => '',
+	'faqs_lead'    => '',
+	'faqs'         => array(),
+
+	// FINAL CTA
+	'final_heading' => "Let's Get You Moved",
+	'final_lead'    => "Ready to trade moving-day stress for a smooth, easy experience? Let our team of professional movers in OKC handle the heavy lifting. We’re here to make your move simple so you can start getting excited about your new home.
+
+Fill out our quick form to get a free moving estimate for your OKC apartment move. It’s fast, easy, and there’s no obligation.
+[Get Your Free Moving Estimate OKC]",
+
+	// RELATED SERVICES (NO COPY PROVIDED SPECIFIC TO APARTMENTS – LEFT EMPTY)
+	'related_services' => array(),
+);
+
+require get_stylesheet_directory() . '/template-parts/service-page.php';
+
+get_footer();

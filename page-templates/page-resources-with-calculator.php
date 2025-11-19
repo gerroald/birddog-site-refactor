@@ -159,7 +159,7 @@ $blog_q = new WP_Query($blog_args);
       <h2 class="resrc__final-title">Ready to Make Your Move?</h2>
       <p class="resrc__final-sub">Get an instant estimate from licensed OKC movers—transparent pricing, no surprises.</p>
       <div class="resrc__final-actions">
-        <a class="bd-btn bd-btn--accent" href="#quote">Get Free Quote</a>
+        <a class="bd-btn bd-btn--accent" href="/contact/">Get Free Estimate</a>
         <a class="bd-btn bd-btn--secondary" href="tel:4055354554">Call (405) 535-4554</a>
       </div>
     </div>

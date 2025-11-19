@@ -20,9 +20,12 @@ get_header();
 
   <!-- HERO: Vignette with Vintage Truck Background -->
   <section class="hero-v2 hero-about" aria-labelledby="hero-title">
+  
     <div class="hero-v2__background">
       <!-- CLS-safe hero image with placeholders -->
+       
       <picture class="hero__media">
+        
         <!-- WebP placeholders by viewport -->
         <source type="image/webp"
                 srcset="https://picsum.photos/768/1024.webp"
@@ -35,7 +38,7 @@ get_header();
              width="1536" height="864"
              loading="eager" fetchpriority="high">
       </picture>
-      <div class="hero-v2__overlay"></div>
+      <div class="hero-v2__overlay"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/bird-dog-truck-vintage-rear_1.webp' ); ?>" alt="Bird Dog Moving large capacity truck - Commercial office moving" loading="lazy" width="1920" height="1440"></div>
     </div>
 
     <div class="l-container hero-v2__container">
