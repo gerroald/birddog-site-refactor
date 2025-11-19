@@ -1,0 +1,304 @@
+/**
+ * Bird Dog Moving - Utility Classes
+ * Low-specificity helper classes for quick adjustments
+ * Requires: tokens.css
+ */
+
+/* ========================================
+   DARK BACKGROUND UTILITIES
+   ======================================== */
+
+/* Apply to sections that need dark bg with light text */
+.bg-dark,
+.band--dark {
+  background: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+}
+
+.bg-dark h1,
+.bg-dark h2,
+.bg-dark h3,
+.bg-dark h4,
+.bg-dark h5,
+.bg-dark h6,
+.band--dark h1,
+.band--dark h2,
+.band--dark h3,
+.band--dark h4,
+.band--dark h5,
+.band--dark h6 {
+  color: var(--color-text-inverse);
+}
+
+.bg-dark p,
+.bg-dark li,
+.bg-dark span,
+.band--dark p,
+.band--dark li,
+.band--dark span {
+  color: var(--color-text-inverse-muted);
+}
+
+/* White cards on dark backgrounds */
+.bg-dark .c-card,
+.band--dark .c-card,
+.bg-dark .card,
+.band--dark .card {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.bg-dark .c-card h1,
+.bg-dark .c-card h2,
+.bg-dark .c-card h3,
+.band--dark .c-card h1,
+.band--dark .c-card h2,
+.band--dark .c-card h3 {
+  color: var(--color-text);
+}
+
+.bg-dark .c-card p,
+.bg-dark .c-card li,
+.band--dark .c-card p,
+.band--dark .c-card li {
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+   SPACING UTILITIES
+   ======================================== */
+
+/* Margin utilities */
+.m-0 { margin: 0 !important; }
+.mt-0 { margin-top: 0 !important; }
+.mb-0 { margin-bottom: 0 !important; }
+.ml-0 { margin-left: 0 !important; }
+.mr-0 { margin-right: 0 !important; }
+
+.mt-xs { margin-top: var(--space-xs) !important; }
+.mt-sm { margin-top: var(--space-sm) !important; }
+.mt-md { margin-top: var(--space-md) !important; }
+.mt-lg { margin-top: var(--space-lg) !important; }
+.mt-xl { margin-top: var(--space-xl) !important; }
+.mt-2xl { margin-top: var(--space-2xl) !important; }
+
+.mb-xs { margin-bottom: var(--space-xs) !important; }
+.mb-sm { margin-bottom: var(--space-sm) !important; }
+.mb-md { margin-bottom: var(--space-md) !important; }
+.mb-lg { margin-bottom: var(--space-lg) !important; }
+.mb-xl { margin-bottom: var(--space-xl) !important; }
+.mb-2xl { margin-bottom: var(--space-2xl) !important; }
+
+.ml-auto { margin-left: auto !important; }
+.mr-auto { margin-right: auto !important; }
+.mx-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Padding utilities */
+.p-0 { padding: 0 !important; }
+.pt-0 { padding-top: 0 !important; }
+.pb-0 { padding-bottom: 0 !important; }
+.pl-0 { padding-left: 0 !important; }
+.pr-0 { padding-right: 0 !important; }
+
+.pt-xs { padding-top: var(--space-xs) !important; }
+.pt-sm { padding-top: var(--space-sm) !important; }
+.pt-md { padding-top: var(--space-md) !important; }
+.pt-lg { padding-top: var(--space-lg) !important; }
+.pt-xl { padding-top: var(--space-xl) !important; }
+
+.pb-xs { padding-bottom: var(--space-xs) !important; }
+.pb-sm { padding-bottom: var(--space-sm) !important; }
+.pb-md { padding-bottom: var(--space-md) !important; }
+.pb-lg { padding-bottom: var(--space-lg) !important; }
+.pb-xl { padding-bottom: var(--space-xl) !important; }
+
+/* Gap utilities */
+.gap-xs { gap: var(--space-xs) !important; }
+.gap-sm { gap: var(--space-sm) !important; }
+.gap-md { gap: var(--space-md) !important; }
+.gap-lg { gap: var(--space-lg) !important; }
+.gap-xl { gap: var(--space-xl) !important; }
+
+/* ========================================
+   TEXT UTILITIES
+   ======================================== */
+
+.text-left { text-align: left !important; }
+.text-center { text-align: center !important; }
+.text-right { text-align: right !important; }
+
+.text-uppercase { text-transform: uppercase !important; }
+.text-lowercase { text-transform: lowercase !important; }
+.text-capitalize { text-transform: capitalize !important; }
+
+.font-normal { font-weight: var(--fw-normal) !important; }
+.font-medium { font-weight: var(--fw-medium) !important; }
+.font-semibold { font-weight: var(--fw-semibold) !important; }
+.font-bold { font-weight: var(--fw-bold) !important; }
+
+.text-primary { color: var(--color-primary) !important; }
+.text-accent { color: var(--color-accent) !important; }
+.text-muted { color: var(--color-text-muted) !important; }
+.text-subtle { color: var(--color-text-subtle) !important; }
+.text-inverse { color: var(--color-text-inverse) !important; }
+
+/* ========================================
+   DISPLAY UTILITIES
+   ======================================== */
+
+.d-none { display: none !important; }
+.d-block { display: block !important; }
+.d-inline { display: inline !important; }
+.d-inline-block { display: inline-block !important; }
+.d-flex { display: flex !important; }
+.d-grid { display: grid !important; }
+
+/* ========================================
+   FLEX UTILITIES
+   ======================================== */
+
+.flex-row { flex-direction: row !important; }
+.flex-column { flex-direction: column !important; }
+.flex-wrap { flex-wrap: wrap !important; }
+.flex-nowrap { flex-wrap: nowrap !important; }
+
+.justify-start { justify-content: flex-start !important; }
+.justify-center { justify-content: center !important; }
+.justify-end { justify-content: flex-end !important; }
+.justify-between { justify-content: space-between !important; }
+.justify-around { justify-content: space-around !important; }
+
+.items-start { align-items: flex-start !important; }
+.items-center { align-items: center !important; }
+.items-end { align-items: flex-end !important; }
+.items-stretch { align-items: stretch !important; }
+
+.flex-grow-0 { flex-grow: 0 !important; }
+.flex-grow-1 { flex-grow: 1 !important; }
+.flex-shrink-0 { flex-shrink: 0 !important; }
+.flex-shrink-1 { flex-shrink: 1 !important; }
+
+/* ========================================
+   WIDTH UTILITIES
+   ======================================== */
+
+.w-full { width: 100% !important; }
+.w-auto { width: auto !important; }
+.max-w-full { max-width: 100% !important; }
+
+/* ========================================
+   POSITION UTILITIES
+   ======================================== */
+
+.position-relative { position: relative !important; }
+.position-absolute { position: absolute !important; }
+.position-fixed { position: fixed !important; }
+.position-sticky { position: sticky !important; }
+
+/* ========================================
+   OVERFLOW UTILITIES
+   ======================================== */
+
+.overflow-hidden { overflow: hidden !important; }
+.overflow-auto { overflow: auto !important; }
+.overflow-scroll { overflow: scroll !important; }
+
+/* ========================================
+   VISIBILITY UTILITIES
+   ======================================== */
+
+.visible { visibility: visible !important; }
+.invisible { visibility: hidden !important; }
+
+.opacity-0 { opacity: 0 !important; }
+.opacity-50 { opacity: 0.5 !important; }
+.opacity-100 { opacity: 1 !important; }
+
+/* ========================================
+   BORDER UTILITIES
+   ======================================== */
+
+.border { border: 1px solid var(--color-border) !important; }
+.border-0 { border: none !important; }
+.border-top { border-top: 1px solid var(--color-border) !important; }
+.border-bottom { border-bottom: 1px solid var(--color-border) !important; }
+
+.rounded { border-radius: var(--radius-md) !important; }
+.rounded-sm { border-radius: var(--radius-sm) !important; }
+.rounded-lg { border-radius: var(--radius-lg) !important; }
+.rounded-full { border-radius: var(--radius-full) !important; }
+.rounded-0 { border-radius: 0 !important; }
+
+/* ========================================
+   SHADOW UTILITIES
+   ======================================== */
+
+.shadow-none { box-shadow: none !important; }
+.shadow-sm { box-shadow: var(--shadow-sm) !important; }
+.shadow-md { box-shadow: var(--shadow-md) !important; }
+.shadow-lg { box-shadow: var(--shadow-lg) !important; }
+
+/* ========================================
+   BACKGROUND UTILITIES
+   ======================================== */
+
+.bg-surface { background: var(--color-surface) !important; }
+.bg-light { background: var(--color-bg) !important; }
+.bg-primary { background: var(--color-primary) !important; }
+.bg-accent { background: var(--color-accent) !important; }
+
+/* ========================================
+   RESPONSIVE UTILITIES
+   ======================================== */
+
+/* Hide on mobile (< 768px) */
+@media (max-width: 767px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Hide on tablet and up (>= 768px) */
+@media (min-width: 768px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* Show only on mobile (< 768px) */
+.show-mobile {
+  display: block !important;
+}
+
+@media (min-width: 768px) {
+  .show-mobile {
+    display: none !important;
+  }
+}
+
+/* Show only on desktop (>= 768px) */
+.show-desktop {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .show-desktop {
+    display: block !important;
+  }
+}
+
+/* ========================================
+   INTERACTION UTILITIES
+   ======================================== */
+
+.pointer { cursor: pointer !important; }
+.not-allowed { cursor: not-allowed !important; }
+
+.no-select {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}

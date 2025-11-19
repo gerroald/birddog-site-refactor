@@ -1,0 +1,360 @@
+/**
+ * Bird Dog Moving - Header & Navigation Styles
+ * Header, nav menu, mobile drawer, and related components
+ * Requires: tokens.css
+ */
+
+/* ========================================
+   SITE HEADER
+   ======================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: var(--color-header-bg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all var(--transition-base);
+}
+
+.site-header.header--stuck {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   HEADER GRID LAYOUT
+   ======================================== */
+
+.hdr-grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+
+@media (max-width: 1023px) {
+  .hdr-grid {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.hdr-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+/* ========================================
+   LOGO
+   ======================================== */
+
+.hdr-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.hdr-logo img {
+  height: 36px;
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .hdr-logo img {
+    height: 28px;
+  }
+}
+
+/* ========================================
+   PRIMARY NAVIGATION
+   ======================================== */
+
+.hdr-nav {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hdr-nav {
+    display: block;
+    justify-self: center;
+  }
+}
+
+.hdr-nav__list {
+  display: flex;
+  gap: var(--space-lg);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hdr-nav__list li {
+  position: relative;
+  margin: 0;
+}
+
+.hdr-nav__list > li > a {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-400);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.hdr-nav__list > li > a:hover,
+.hdr-nav__list > li > a[aria-current="page"] {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* Submenu toggle button */
+.submenu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin-left: var(--space-2xs);
+  color: var(--color-text-inverse);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: var(--fs-300);
+  transition: transform var(--transition-base);
+}
+
+.submenu-toggle[aria-expanded="true"] {
+  transform: rotate(180deg);
+}
+
+/* Submenu dropdown */
+.sub-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  padding: var(--space-sm);
+  background: var(--color-surface-dark);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  list-style: none;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all var(--transition-base);
+  z-index: var(--z-dropdown);
+}
+
+.menu-item:hover .sub-menu,
+.menu-item:focus-within .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.sub-menu li {
+  margin: 0;
+}
+
+.sub-menu a {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-400);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+.sub-menu a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* ========================================
+   HEADER ACTIONS (CTA Buttons)
+   ======================================== */
+
+.hdr-actions {
+  display: none;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hdr-actions {
+    display: flex;
+  }
+}
+
+/* ========================================
+   MOBILE NAV TOGGLE (Hamburger)
+   ======================================== */
+
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .nav-toggle {
+    display: none;
+  }
+}
+
+.nav-toggle__bar {
+  width: 100%;
+  height: 3px;
+  background: var(--color-text-inverse);
+  border-radius: 2px;
+  transition: all var(--transition-base);
+}
+
+/* Animated hamburger to X */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ========================================
+   MOBILE DRAWER (Off-canvas menu)
+   ======================================== */
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 85vw);
+  background: var(--color-surface-dark);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.5);
+  transform: translateX(100%);
+  transition: transform var(--transition-smooth);
+  z-index: var(--z-modal);
+  overflow-y: auto;
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+.drawer[aria-hidden="false"] {
+  transform: translateX(0);
+}
+
+/* Drawer backdrop */
+.drawer::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-smooth);
+  z-index: -1;
+}
+
+.drawer[aria-hidden="false"]::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.drawer__link {
+  display: block;
+  padding: var(--space-md);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-500);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+.drawer__link:hover,
+.drawer__link[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* Drawer accordion (for submenus) */
+.drawer .accordion {
+  border-bottom: none;
+  margin-bottom: var(--space-xs);
+}
+
+.drawer .accordion button {
+  padding: var(--space-md);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-500);
+  font-weight: var(--fw-medium);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+.drawer .accordion button:hover,
+.drawer .accordion button[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-accent);
+}
+
+.drawer .accordion .panel {
+  padding-left: var(--space-lg);
+  padding-top: var(--space-sm);
+}
+
+.drawer .accordion .panel a {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text-inverse-muted);
+  font-size: var(--fs-400);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+.drawer .accordion .panel a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-inverse);
+}
+
+/* ========================================
+   STICKY BOOK NOW CHIP (mobile only)
+   ======================================== */
+
+@media (min-width: 768px) {
+  .book-now-chip {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .hdr-left .book-now-chip {
+    display: inline-flex;
+  }
+}

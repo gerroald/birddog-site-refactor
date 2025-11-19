@@ -192,112 +192,31 @@
   --z-modal: 500;
   --z-popover: 600;
   --z-tooltip: 700;
-}
 
-/* ========================================
-   MINIMAL BASE STYLES
-   ======================================== */
+  /* ========================================
+     BREAKPOINTS (optional - uncomment if needed for media queries)
+     ======================================== */
 
-html {
-  color-scheme: light;
-}
+  /* Uncomment these if you need explicit breakpoint variables:
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+  */
 
-body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--fs-500);
-  line-height: var(--lh-normal);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  /* ========================================
+     ANIMATION DURATIONS (optional - uncomment if needed)
+     ======================================== */
 
-a {
-  color: var(--color-link);
-  text-decoration: none;
-  transition: color var(--transition-base);
-}
+  /* Uncomment these for more granular animation control:
+  --duration-instant: 0.1s;
+  --duration-fast: 0.15s;
+  --duration-base: 0.3s;
+  --duration-slow: 0.5s;
 
-a:hover {
-  color: var(--color-link-hover);
-  text-decoration: underline;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
-}
-
-h1, h2, h3, h4, h5, h6 {
-  color: var(--color-text);
-  margin: 0;
-  line-height: var(--lh-tight);
-  font-weight: var(--fw-bold);
-}
-
-p, li, span {
-  color: var(--color-text);
-}
-
-/* ========================================
-   UTILITY CLASSES FOR DARK BACKGROUNDS
-   ======================================== */
-
-/* Apply to sections that need dark bg with white cards */
-.bg-dark,
-.band--dark {
-  background: var(--color-bg-dark);
-  color: var(--color-text-inverse);
-}
-
-.bg-dark h1,
-.bg-dark h2,
-.bg-dark h3,
-.bg-dark h4,
-.bg-dark h5,
-.bg-dark h6,
-.band--dark h1,
-.band--dark h2,
-.band--dark h3,
-.band--dark h4,
-.band--dark h5,
-.band--dark h6 {
-  color: var(--color-text-inverse);
-}
-
-.bg-dark p,
-.bg-dark li,
-.bg-dark span,
-.band--dark p,
-.band--dark li,
-.band--dark span {
-  color: var(--color-text-inverse-muted);
-}
-
-/* White cards on dark backgrounds */
-.bg-dark .c-card,
-.band--dark .c-card,
-.bg-dark .card,
-.band--dark .card {
-  background: var(--color-surface);
-  color: var(--color-text);
-  border-color: var(--color-border);
-}
-
-.bg-dark .c-card h1,
-.bg-dark .c-card h2,
-.bg-dark .c-card h3,
-.band--dark .c-card h1,
-.band--dark .c-card h2,
-.band--dark .c-card h3 {
-  color: var(--color-text);
-}
-
-.bg-dark .c-card p,
-.bg-dark .c-card li,
-.band--dark .c-card p,
-.band--dark .c-card li {
-  color: var(--color-text-muted);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  */
 }

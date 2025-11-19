@@ -1,0 +1,179 @@
+/**
+ * Bird Dog Moving - Footer Styles
+ * Site footer layout and content
+ * Requires: tokens.css
+ */
+
+/* ========================================
+   SITE FOOTER
+   ======================================== */
+
+.site-footer {
+  background: var(--color-footer-bg);
+  color: var(--color-text-inverse-muted);
+  padding: var(--space-3xl) 0 var(--space-xl) 0;
+}
+
+/* ========================================
+   FOOTER GRID LAYOUT
+   ======================================== */
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2xl);
+  margin-bottom: var(--space-2xl);
+}
+
+@media (min-width: 640px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ========================================
+   FOOTER COLUMNS
+   ======================================== */
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer__heading {
+  font-size: var(--fs-500);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-inverse);
+  margin-bottom: var(--space-md);
+}
+
+.footer__menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.footer__menu li {
+  margin: 0;
+}
+
+.footer__menu a {
+  display: inline-block;
+  padding: var(--space-2xs) 0;
+  color: var(--color-text-inverse-muted);
+  font-size: var(--fs-400);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.footer__menu a:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* ========================================
+   FOOTER CONTACT INFO
+   ======================================== */
+
+.footer__column--contact {
+  /* No special styling needed, but class available for targeting */
+}
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.footer__contact-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-inverse-muted);
+  font-size: var(--fs-400);
+  margin: 0;
+}
+
+.footer__contact-item svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--color-accent);
+}
+
+.footer__contact-item a {
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.footer__contact-item a:hover {
+  color: var(--color-accent);
+}
+
+.footer__hours {
+  font-size: var(--fs-400);
+  color: var(--color-text-inverse-muted);
+  line-height: var(--lh-relaxed);
+  margin-top: var(--space-sm);
+}
+
+.footer__hours strong {
+  color: var(--color-text-inverse);
+  display: block;
+  margin-bottom: var(--space-2xs);
+}
+
+/* ========================================
+   FOOTER BOTTOM BAR
+   ======================================== */
+
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-top: var(--space-xl);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+}
+
+.footer__copyright {
+  font-size: var(--fs-300);
+  color: var(--color-text-inverse-muted);
+  margin: 0;
+}
+
+.footer__copyright a {
+  color: var(--color-text-inverse-muted);
+  text-decoration: underline;
+  transition: color var(--transition-base);
+}
+
+.footer__copyright a:hover {
+  color: var(--color-accent);
+}
+
+.footer__tagline {
+  font-size: var(--fs-300);
+  color: var(--color-text-inverse-muted);
+  margin: 0;
+}
